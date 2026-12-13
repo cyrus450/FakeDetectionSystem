@@ -145,7 +145,7 @@ export default function RecentUploads() {
 
                   <td className="py-4 text-white">
 
-                    {(item.confidence * 100).toFixed(2)}%
+                    {item.confidence==null?"Verified declaration":(item.confidence * 100).toFixed(2)+"%"}
 
                   </td>
 

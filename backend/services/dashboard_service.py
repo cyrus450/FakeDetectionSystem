@@ -4,6 +4,8 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from backend.models.upload import Upload
+from backend.models.image_report import image_verdict, report_available
+from backend.models.text_report import text_report_exists
 from backend.models.detection_result import DetectionResult
 
 from backend.services.model_registry import (
@@ -56,7 +58,7 @@ def get_dashboard_statistics(
         )
         .filter(
             Upload.user_id == user_id,
-            DetectionResult.prediction == "real"
+            func.lower(DetectionResult.prediction) == "real"
         )
         .count()
     )
@@ -73,7 +75,7 @@ def get_dashboard_statistics(
         )
         .filter(
             Upload.user_id == user_id,
-            DetectionResult.prediction == "fake"
+            func.lower(DetectionResult.prediction) == "fake"
         )
         .count()
     )
@@ -149,7 +151,7 @@ def get_dashboard_statistics(
             Upload.id == DetectionResult.upload_id
         )
         .filter(
-            Upload.user_id == user_id
+            Upload.user_id == user_id, ~DetectionResult.model_name.startswith("C2PA /")
         )
         .scalar()
     )
@@ -160,6 +162,9 @@ def get_dashboard_statistics(
 
     recent = (
         db.query(
+            image_verdict(db),
+            (report_available(db) | text_report_exists(db)).label("report_available"),
+            DetectionResult.id.label("detection_id"),
             Upload.filename,
             Upload.file_type,
             DetectionResult.media_type,
@@ -188,11 +193,14 @@ def get_dashboard_statistics(
 
         recent_detections.append(
             {
+                "report_available": item.report_available,
+                "image_label": item.image_label,
+                "detection_id": item.detection_id,
                 "filename": item.filename,
                 "file_type": item.file_type,
                 "media_type": item.media_type,
                 "prediction": item.prediction,
-                "confidence": round(
+                "confidence": None if item.model_name.startswith("C2PA /") else round(
                     item.confidence,
                     4
                 ),

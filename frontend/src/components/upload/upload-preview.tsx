@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 import {
   FileAudio,
@@ -16,21 +16,13 @@ export default function UploadPreview({
   file,
 }: UploadPreviewProps) {
 
-  const preview = useMemo(() => {
+  const preview = useMemo(() => (
+    file.type.startsWith("image/") || file.type.startsWith("video/") || file.type.startsWith("audio/")
+      ? URL.createObjectURL(file)
+      : null
+  ), [file]);
 
-    if (
-      file.type.startsWith("image/") ||
-      file.type.startsWith("video/") ||
-      file.type.startsWith("audio/")
-    ) {
-
-      return URL.createObjectURL(file);
-
-    }
-
-    return null;
-
-  }, [file]);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   // ----------------------------
   // IMAGE
@@ -42,6 +34,8 @@ export default function UploadPreview({
 
       <div className="overflow-hidden rounded-3xl border border-white/10">
 
+        {/* Local blob URLs stay in the browser and bypass the image optimizer. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={preview ?? ""}
           alt={file.name}
@@ -121,7 +115,7 @@ export default function UploadPreview({
 
   if (
     file.type.startsWith("text/") ||
-    file.name.endsWith(".txt")
+    /\.(txt|docx|pdf)$/i.test(file.name)
   ) {
 
     return (

@@ -1,135 +1,29 @@
-"""
-Image Preprocessing
-
-Supports:
-1. Image file path
-2. PIL Image
-3. NumPy frame
-4. HuggingFace Image Processor
-"""
+"""Apply EXIF orientation and the processor distributed with the checkpoint."""
 
 from pathlib import Path
 
 import numpy as np
-
-from PIL import Image
-
-
-# =====================================================
-# Load Image
-# =====================================================
-
-def _load_image(
-    image,
-) -> Image.Image:
-
-    # ----------------------------------------
-    # File Path
-    # ----------------------------------------
-
-    if isinstance(
-        image,
-        (str, Path),
-    ):
-
-        return Image.open(
-            image
-        ).convert("RGB")
-
-    # ----------------------------------------
-    # NumPy Array
-    # ----------------------------------------
-
-    if isinstance(
-        image,
-        np.ndarray,
-    ):
-
-        return Image.fromarray(
-            image
-        ).convert("RGB")
-
-    # ----------------------------------------
-    # PIL Image
-    # ----------------------------------------
-
-    if isinstance(
-        image,
-        Image.Image,
-    ):
-
-        return image.convert(
-            "RGB"
-        )
-
-    raise TypeError(
-        f"Unsupported image type: {type(image)}"
-    )
+from PIL import Image, ImageOps
 
 
-# =====================================================
-# Preprocess
-# =====================================================
+def primary_image_format(image):
+    """Pillow exposes a JPEG with a multi-picture index as an MPO container."""
+    return "JPEG" if image.format == "MPO" else image.format
 
-def preprocess_image(
-    image_path,
-    processor,
-):
 
-    image = _load_image(
-        image_path
-    )
+def _load_image(image):
+    if isinstance(image, (str, Path)):
+        with Image.open(image) as source:
+            return ImageOps.exif_transpose(source).convert("RGB")
+    if isinstance(image, np.ndarray):
+        image = Image.fromarray(image)
+    if isinstance(image, Image.Image):
+        # The upload pipeline already provides an oriented RGB image.
+        if image.mode == "RGB" and image.getexif().get(274, 1) == 1:
+            return image
+        return ImageOps.exif_transpose(image).convert("RGB")
+    raise TypeError(f"Unsupported image type: {type(image)}")
 
-    inputs = processor(
 
-        images=image,
-
-        return_tensors="pt",
-
-    )
-
-    # =====================================================
-    # DEBUG INFORMATION
-    # =====================================================
-
-    print("\n" + "=" * 70)
-    print("IMAGE PREPROCESS DEBUG")
-    print("=" * 70)
-
-    print(f"Image Size  : {image.size}")
-    print(f"Image Mode  : {image.mode}")
-
-    print("\nPROCESSOR OUTPUT")
-
-    for key, value in inputs.items():
-
-        if hasattr(value, "shape"):
-
-            print(f"{key:<15}: {value.shape}")
-
-            print(
-                f"Min: {value.min().item():.6f} | "
-                f"Max: {value.max().item():.6f}"
-            )
-
-    if hasattr(processor, "size"):
-
-        print("\nProcessor Size")
-
-        print(processor.size)
-
-    if hasattr(processor, "image_mean"):
-
-        print("\nImage Mean")
-
-        print(processor.image_mean)
-
-    if hasattr(processor, "image_std"):
-
-        print("\nImage Std")
-
-        print(processor.image_std)
-
-    print("=" * 70 + "\n")
-
-    return inputs
+def preprocess_image(image_path, processor):
+    return processor(images=_load_image(image_path), return_tensors="pt")

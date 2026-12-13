@@ -1,0 +1,587 @@
+{
+  "source": "datasets/genimage-pilot/manifest.jsonl",
+  "device": "cpu",
+  "selection": "validation balanced accuracy; tie-break by ROC-AUC, then insertion order",
+  "split_original_counts": [
+    48,
+    24,
+    24
+  ],
+  "validation": {
+    "prithivMLmods/deepfake-detector-model-v1": {
+      "accuracy": 0.3333333333333333,
+      "precision": 0.16666666666666666,
+      "recall": 0.08333333333333333,
+      "f1": 0.1111111111111111,
+      "roc_auc": 0.19444444444444445,
+      "confusion_matrix": [
+        [
+          14,
+          10
+        ],
+        [
+          22,
+          2
+        ]
+      ],
+      "false_positive_rate": 0.4166666666666667,
+      "specificity": 0.5833333333333334,
+      "balanced_accuracy": 0.33333333333333337,
+      "false_negative_rate": 0.9166666666666666,
+      "positive_label": "fake",
+      "negative_label": "real"
+    },
+    "Ateeqq/ai-vs-human-image-detector": {
+      "accuracy": 0.5208333333333334,
+      "precision": 0.5384615384615384,
+      "recall": 0.2916666666666667,
+      "f1": 0.3783783783783784,
+      "roc_auc": 0.7638888888888888,
+      "confusion_matrix": [
+        [
+          18,
+          6
+        ],
+        [
+          17,
+          7
+        ]
+      ],
+      "false_positive_rate": 0.25,
+      "specificity": 0.75,
+      "balanced_accuracy": 0.5208333333333334,
+      "false_negative_rate": 0.7083333333333334,
+      "positive_label": "fake",
+      "negative_label": "real"
+    },
+    "Smogy/SMOGY-Ai-images-detector": {
+      "accuracy": 0.875,
+      "precision": 0.8214285714285714,
+      "recall": 0.9583333333333334,
+      "f1": 0.8846153846153846,
+      "roc_auc": 0.9809027777777777,
+      "confusion_matrix": [
+        [
+          19,
+          5
+        ],
+        [
+          1,
+          23
+        ]
+      ],
+      "false_positive_rate": 0.20833333333333334,
+      "specificity": 0.7916666666666666,
+      "balanced_accuracy": 0.875,
+      "false_negative_rate": 0.041666666666666664,
+      "positive_label": "fake",
+      "negative_label": "real"
+    },
+    "forensic_only": {
+      "accuracy": 0.7916666666666666,
+      "precision": 0.75,
+      "recall": 0.875,
+      "f1": 0.8076923076923077,
+      "roc_auc": 0.8229166666666666,
+      "confusion_matrix": [
+        [
+          17,
+          7
+        ],
+        [
+          3,
+          21
+        ]
+      ],
+      "false_positive_rate": 0.2916666666666667,
+      "specificity": 0.7083333333333334,
+      "balanced_accuracy": 0.7916666666666667,
+      "false_negative_rate": 0.125,
+      "positive_label": "fake",
+      "negative_label": "real"
+    },
+    "combined": {
+      "accuracy": 0.6666666666666666,
+      "precision": 0.7,
+      "recall": 0.5833333333333334,
+      "f1": 0.6363636363636364,
+      "roc_auc": 0.65625,
+      "confusion_matrix": [
+        [
+          18,
+          6
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "false_positive_rate": 0.25,
+      "specificity": 0.75,
+      "balanced_accuracy": 0.6666666666666667,
+      "false_negative_rate": 0.4166666666666667,
+      "positive_label": "fake",
+      "negative_label": "real"
+    }
+  },
+  "selected": "Smogy/SMOGY-Ai-images-detector",
+  "test": {
+    "Smogy/SMOGY-Ai-images-detector": {
+      "native": {
+        "accuracy": 0.7083333333333334,
+        "precision": 0.8571428571428571,
+        "recall": 0.5,
+        "f1": 0.631578947368421,
+        "roc_auc": 0.7222222222222222,
+        "confusion_matrix": [
+          [
+            11,
+            1
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "false_positive_rate": 0.08333333333333333,
+        "specificity": 0.9166666666666666,
+        "balanced_accuracy": 0.7083333333333333,
+        "false_negative_rate": 0.5,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.5416666666666666,
+        "precision": 0.5454545454545454,
+        "recall": 0.5,
+        "f1": 0.5217391304347826,
+        "roc_auc": 0.5763888888888888,
+        "confusion_matrix": [
+          [
+            7,
+            5
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "false_positive_rate": 0.4166666666666667,
+        "specificity": 0.5833333333333334,
+        "balanced_accuracy": 0.5416666666666667,
+        "false_negative_rate": 0.5,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    },
+    "prithivMLmods/deepfake-detector-model-v1": {
+      "native": {
+        "accuracy": 0.5833333333333334,
+        "precision": 0.75,
+        "recall": 0.25,
+        "f1": 0.375,
+        "roc_auc": 0.5277777777777778,
+        "confusion_matrix": [
+          [
+            11,
+            1
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.08333333333333333,
+        "specificity": 0.9166666666666666,
+        "balanced_accuracy": 0.5833333333333333,
+        "false_negative_rate": 0.75,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.625,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "roc_auc": 0.5277777777777777,
+        "confusion_matrix": [
+          [
+            12,
+            0
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "balanced_accuracy": 0.625,
+        "false_negative_rate": 0.75,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    }
+  },
+  "classifier_median_ms": {
+    "prithivMLmods/deepfake-detector-model-v1": 47.85074997926131,
+    "Ateeqq/ai-vs-human-image-detector": 48.11206250451505,
+    "Smogy/SMOGY-Ai-images-detector": 50.80472948611714
+  },
+  "review_policy": {
+    "Smogy/SMOGY-Ai-images-detector": {
+      "native": {
+        "coverage": 0.9166666666666666,
+        "inconclusive": 2,
+        "selective_metrics": {
+          "accuracy": 0.7727272727272727,
+          "precision": 1.0,
+          "recall": 0.5454545454545454,
+          "f1": 0.7058823529411765,
+          "roc_auc": 0.7190082644628099,
+          "confusion_matrix": [
+            [
+              11,
+              0
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.7727272727272727,
+          "false_negative_rate": 0.45454545454545453,
+          "positive_label": "fake",
+          "negative_label": "real"
+        }
+      },
+      "jpeg80": {
+        "coverage": 1.0,
+        "inconclusive": 0,
+        "selective_metrics": {
+          "accuracy": 0.5416666666666666,
+          "precision": 0.5454545454545454,
+          "recall": 0.5,
+          "f1": 0.5217391304347826,
+          "roc_auc": 0.5763888888888888,
+          "confusion_matrix": [
+            [
+              7,
+              5
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "false_positive_rate": 0.4166666666666667,
+          "specificity": 0.5833333333333334,
+          "balanced_accuracy": 0.5416666666666667,
+          "false_negative_rate": 0.5,
+          "positive_label": "fake",
+          "negative_label": "real"
+        }
+      }
+    },
+    "prithivMLmods/deepfake-detector-model-v1": {
+      "native": {
+        "coverage": 0.8333333333333334,
+        "inconclusive": 4,
+        "selective_metrics": {
+          "accuracy": 0.6,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "roc_auc": 0.5,
+          "confusion_matrix": [
+            [
+              10,
+              0
+            ],
+            [
+              8,
+              2
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.6,
+          "false_negative_rate": 0.8,
+          "positive_label": "fake",
+          "negative_label": "real"
+        }
+      },
+      "jpeg80": {
+        "coverage": 0.9166666666666666,
+        "inconclusive": 2,
+        "selective_metrics": {
+          "accuracy": 0.5909090909090909,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "roc_auc": 0.5833333333333334,
+          "confusion_matrix": [
+            [
+              10,
+              0
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "balanced_accuracy": 0.625,
+          "false_negative_rate": 0.75,
+          "positive_label": "fake",
+          "negative_label": "real"
+        }
+      }
+    }
+  },
+  "validation_by_variant": {
+    "prithivMLmods/deepfake-detector-model-v1": {
+      "native": {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.16666666666666666,
+        "recall": 0.08333333333333333,
+        "f1": 0.1111111111111111,
+        "roc_auc": 0.1875,
+        "confusion_matrix": [
+          [
+            7,
+            5
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.4166666666666667,
+        "specificity": 0.5833333333333334,
+        "balanced_accuracy": 0.33333333333333337,
+        "false_negative_rate": 0.9166666666666666,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.3333333333333333,
+        "precision": 0.16666666666666666,
+        "recall": 0.08333333333333333,
+        "f1": 0.1111111111111111,
+        "roc_auc": 0.1875,
+        "confusion_matrix": [
+          [
+            7,
+            5
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "false_positive_rate": 0.4166666666666667,
+        "specificity": 0.5833333333333334,
+        "balanced_accuracy": 0.33333333333333337,
+        "false_negative_rate": 0.9166666666666666,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    },
+    "Ateeqq/ai-vs-human-image-detector": {
+      "native": {
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "roc_auc": 0.7708333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            3
+          ]
+        ],
+        "false_positive_rate": 0.25,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.5,
+        "false_negative_rate": 0.75,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.5416666666666666,
+        "precision": 0.5714285714285714,
+        "recall": 0.3333333333333333,
+        "f1": 0.42105263157894735,
+        "roc_auc": 0.7847222222222222,
+        "confusion_matrix": [
+          [
+            9,
+            3
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "false_positive_rate": 0.25,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.5416666666666666,
+        "false_negative_rate": 0.6666666666666666,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    },
+    "Smogy/SMOGY-Ai-images-detector": {
+      "native": {
+        "accuracy": 0.9583333333333334,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "roc_auc": 0.9930555555555555,
+        "confusion_matrix": [
+          [
+            11,
+            1
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "false_positive_rate": 0.08333333333333333,
+        "specificity": 0.9166666666666666,
+        "balanced_accuracy": 0.9583333333333333,
+        "false_negative_rate": 0.0,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.7916666666666666,
+        "precision": 0.7333333333333333,
+        "recall": 0.9166666666666666,
+        "f1": 0.8148148148148148,
+        "roc_auc": 0.9583333333333334,
+        "confusion_matrix": [
+          [
+            8,
+            4
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        "false_positive_rate": 0.3333333333333333,
+        "specificity": 0.6666666666666666,
+        "balanced_accuracy": 0.7916666666666666,
+        "false_negative_rate": 0.08333333333333333,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    },
+    "forensic_only": {
+      "native": {
+        "accuracy": 0.8333333333333334,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334,
+        "roc_auc": 0.8541666666666667,
+        "confusion_matrix": [
+          [
+            10,
+            2
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "false_positive_rate": 0.16666666666666666,
+        "specificity": 0.8333333333333334,
+        "balanced_accuracy": 0.8333333333333334,
+        "false_negative_rate": 0.16666666666666666,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.75,
+        "precision": 0.6875,
+        "recall": 0.9166666666666666,
+        "f1": 0.7857142857142857,
+        "roc_auc": 0.8055555555555556,
+        "confusion_matrix": [
+          [
+            7,
+            5
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        "false_positive_rate": 0.4166666666666667,
+        "specificity": 0.5833333333333334,
+        "balanced_accuracy": 0.75,
+        "false_negative_rate": 0.08333333333333333,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    },
+    "combined": {
+      "native": {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.7,
+        "recall": 0.5833333333333334,
+        "f1": 0.6363636363636364,
+        "roc_auc": 0.7083333333333333,
+        "confusion_matrix": [
+          [
+            9,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "false_positive_rate": 0.25,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.6666666666666667,
+        "false_negative_rate": 0.4166666666666667,
+        "positive_label": "fake",
+        "negative_label": "real"
+      },
+      "jpeg80": {
+        "accuracy": 0.6666666666666666,
+        "precision": 0.7,
+        "recall": 0.5833333333333334,
+        "f1": 0.6363636363636364,
+        "roc_auc": 0.625,
+        "confusion_matrix": [
+          [
+            9,
+            3
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "false_positive_rate": 0.25,
+        "specificity": 0.75,
+        "balanced_accuracy": 0.6666666666666667,
+        "false_negative_rate": 0.4166666666666667,
+        "positive_label": "fake",
+        "negative_label": "real"
+      }
+    }
+  }
+}

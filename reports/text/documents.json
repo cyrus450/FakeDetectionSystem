@@ -1,0 +1,375 @@
+{
+  "counts": {
+    "human": {
+      "human": 15,
+      "review": 3,
+      "mixed": 2
+    },
+    "ai": {
+      "ai": 16,
+      "review": 4
+    }
+  },
+  "details": [
+    {
+      "domain": "News",
+      "generator": "deepseek-v3",
+      "label": "human",
+      "words": 286,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.021889884655450702
+    },
+    {
+      "domain": "News",
+      "generator": "deepseek-v3",
+      "label": "ai",
+      "words": 256,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9837980691013493
+    },
+    {
+      "domain": "News",
+      "generator": "gemini-2.5-flash",
+      "label": "human",
+      "words": 222,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.05220784772537037
+    },
+    {
+      "domain": "News",
+      "generator": "gemini-2.5-flash",
+      "label": "ai",
+      "words": 201,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9641342835799358
+    },
+    {
+      "domain": "News",
+      "generator": "gpt-4o",
+      "label": "human",
+      "words": 302,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.17856539101073932
+    },
+    {
+      "domain": "News",
+      "generator": "gpt-4o",
+      "label": "ai",
+      "words": 302,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9937991021954918
+    },
+    {
+      "domain": "News",
+      "generator": "qwen-max",
+      "label": "human",
+      "words": 215,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.11072321276634535
+    },
+    {
+      "domain": "News",
+      "generator": "qwen-max",
+      "label": "ai",
+      "words": 307,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9979875476531894
+    },
+    {
+      "domain": "Novel",
+      "generator": "deepseek-v3",
+      "label": "human",
+      "words": 451,
+      "passages": 4,
+      "state": "human",
+      "ai_score": 0.14674507974072787
+    },
+    {
+      "domain": "Novel",
+      "generator": "deepseek-v3",
+      "label": "ai",
+      "words": 429,
+      "passages": 3,
+      "state": "review",
+      "ai_score": 0.8282405949631676
+    },
+    {
+      "domain": "Novel",
+      "generator": "gemini-2.5-flash",
+      "label": "human",
+      "words": 503,
+      "passages": 4,
+      "state": "review",
+      "ai_score": 0.4544525004354341
+    },
+    {
+      "domain": "Novel",
+      "generator": "gemini-2.5-flash",
+      "label": "ai",
+      "words": 634,
+      "passages": 5,
+      "state": "ai",
+      "ai_score": 0.9904542034376306
+    },
+    {
+      "domain": "Novel",
+      "generator": "gpt-4o",
+      "label": "human",
+      "words": 285,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.07556851993734326
+    },
+    {
+      "domain": "Novel",
+      "generator": "gpt-4o",
+      "label": "ai",
+      "words": 307,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9778174612713528
+    },
+    {
+      "domain": "Novel",
+      "generator": "qwen-max",
+      "label": "human",
+      "words": 257,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.04448419307166167
+    },
+    {
+      "domain": "Novel",
+      "generator": "qwen-max",
+      "label": "ai",
+      "words": 275,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9974863587813936
+    },
+    {
+      "domain": "SEO",
+      "generator": "deepseek-v3",
+      "label": "human",
+      "words": 175,
+      "passages": 1,
+      "state": "human",
+      "ai_score": 0.07572165334074121
+    },
+    {
+      "domain": "SEO",
+      "generator": "deepseek-v3",
+      "label": "ai",
+      "words": 220,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9613780027645462
+    },
+    {
+      "domain": "SEO",
+      "generator": "gemini-2.5-flash",
+      "label": "human",
+      "words": 198,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.06651926804399515
+    },
+    {
+      "domain": "SEO",
+      "generator": "gemini-2.5-flash",
+      "label": "ai",
+      "words": 206,
+      "passages": 2,
+      "state": "review",
+      "ai_score": 0.9275235788829849
+    },
+    {
+      "domain": "SEO",
+      "generator": "gpt-4o",
+      "label": "human",
+      "words": 159,
+      "passages": 1,
+      "state": "human",
+      "ai_score": 0.0056044821757969985
+    },
+    {
+      "domain": "SEO",
+      "generator": "gpt-4o",
+      "label": "ai",
+      "words": 135,
+      "passages": 1,
+      "state": "ai",
+      "ai_score": 0.9976278666016739
+    },
+    {
+      "domain": "SEO",
+      "generator": "qwen-max",
+      "label": "human",
+      "words": 199,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.08055589199761108
+    },
+    {
+      "domain": "SEO",
+      "generator": "qwen-max",
+      "label": "ai",
+      "words": 183,
+      "passages": 2,
+      "state": "review",
+      "ai_score": 0.9506383095656904
+    },
+    {
+      "domain": "Webtext",
+      "generator": "deepseek-v3",
+      "label": "human",
+      "words": 244,
+      "passages": 2,
+      "state": "review",
+      "ai_score": 0.3519660644153818
+    },
+    {
+      "domain": "Webtext",
+      "generator": "deepseek-v3",
+      "label": "ai",
+      "words": 207,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9925746034438749
+    },
+    {
+      "domain": "Webtext",
+      "generator": "gemini-2.5-flash",
+      "label": "human",
+      "words": 204,
+      "passages": 2,
+      "state": "review",
+      "ai_score": 0.632305492021084
+    },
+    {
+      "domain": "Webtext",
+      "generator": "gemini-2.5-flash",
+      "label": "ai",
+      "words": 193,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9597981835218998
+    },
+    {
+      "domain": "Webtext",
+      "generator": "gpt-4o",
+      "label": "human",
+      "words": 202,
+      "passages": 2,
+      "state": "mixed",
+      "ai_score": 0.4706983165656637
+    },
+    {
+      "domain": "Webtext",
+      "generator": "gpt-4o",
+      "label": "ai",
+      "words": 204,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9958723347438205
+    },
+    {
+      "domain": "Webtext",
+      "generator": "qwen-max",
+      "label": "human",
+      "words": 203,
+      "passages": 2,
+      "state": "mixed",
+      "ai_score": 0.45192279708042044
+    },
+    {
+      "domain": "Webtext",
+      "generator": "qwen-max",
+      "label": "ai",
+      "words": 180,
+      "passages": 1,
+      "state": "ai",
+      "ai_score": 0.999490242435636
+    },
+    {
+      "domain": "Wiki",
+      "generator": "deepseek-v3",
+      "label": "human",
+      "words": 277,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.00598263587658023
+    },
+    {
+      "domain": "Wiki",
+      "generator": "deepseek-v3",
+      "label": "ai",
+      "words": 231,
+      "passages": 2,
+      "state": "review",
+      "ai_score": 0.7330049049613997
+    },
+    {
+      "domain": "Wiki",
+      "generator": "gemini-2.5-flash",
+      "label": "human",
+      "words": 299,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.010006400526501055
+    },
+    {
+      "domain": "Wiki",
+      "generator": "gemini-2.5-flash",
+      "label": "ai",
+      "words": 262,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9873429341779617
+    },
+    {
+      "domain": "Wiki",
+      "generator": "gpt-4o",
+      "label": "human",
+      "words": 297,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.09153472032054544
+    },
+    {
+      "domain": "Wiki",
+      "generator": "gpt-4o",
+      "label": "ai",
+      "words": 286,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9981881229196582
+    },
+    {
+      "domain": "Wiki",
+      "generator": "qwen-max",
+      "label": "human",
+      "words": 291,
+      "passages": 2,
+      "state": "human",
+      "ai_score": 0.027529349858360974
+    },
+    {
+      "domain": "Wiki",
+      "generator": "qwen-max",
+      "label": "ai",
+      "words": 275,
+      "passages": 2,
+      "state": "ai",
+      "ai_score": 0.9936727121282894
+    }
+  ]
+}

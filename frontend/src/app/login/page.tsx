@@ -9,10 +9,12 @@ export default function LoginPage() {
       subtitle="Sign in to continue to the AI Fake Detection System."
     >
       <AuthCard>
-        <LoginForm />
+        <Suspense fallback={<p className="text-center text-sm text-zinc-400">Loading sign in…</p>}>
+          <LoginForm />
+        </Suspense>
 
         <p className="mt-6 text-center text-sm text-zinc-400">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <a
             href="/register"
             className="font-medium text-blue-500 hover:text-blue-400"
@@ -24,3 +26,4 @@ export default function LoginPage() {
     </AuthLayout>
   );
 }
+import { Suspense } from "react";

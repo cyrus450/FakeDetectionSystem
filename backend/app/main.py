@@ -25,7 +25,6 @@ from backend.api.text import router as text_router
 from backend.api.history import router as history_router
 from backend.api.dashboard import router as dashboard_router
 from backend.api.models import router as models_router
-from backend.api.test import router as test_router
 
 
 # ==========================================================
@@ -60,7 +59,6 @@ app.add_middleware(
 
         "http://127.0.0.1:3000",
 
-        "http://192.168.1.36:3000",
 
     ],
 
@@ -120,5 +118,3 @@ app.include_router(history_router)
 app.include_router(dashboard_router)
 
 app.include_router(models_router)
-
-app.include_router(test_router)

@@ -4,6 +4,9 @@ from backend.database.session import engine
 from backend.models.upload import Upload
 from backend.models.detection_result import DetectionResult
 from backend.models.user import User
+from backend.models.image_report import ImageReport
+from backend.models.image_feedback import ImageFeedback, ImageCalibration
+from backend.models.text_report import TextReport
 
 
 def init_db():

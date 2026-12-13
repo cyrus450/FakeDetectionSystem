@@ -8,7 +8,7 @@ FastAPI startup.
 from backend.ai.image.model_loader import image_loader
 from backend.ai.audio.model_loader import audio_loader
 from backend.ai.video.model_loader import video_loader
-from backend.ai.text.model_loader import text_loader
+from backend.ai.text.model_loader import load_text_models
 
 from backend.services.model_registry import (
     register_model,
@@ -31,6 +31,10 @@ def load_models():
         model_name="image_detector",
         metadata=image_loader.get_metadata(),
     )
+
+    for name, info in image_loader.metadata.items():
+        if name.startswith("image_"):
+            register_model(model_name=name, metadata=info)
 
     print("✅ Image Model Loaded")
 
@@ -64,14 +68,13 @@ def load_models():
     # TEXT
     # =====================================================
 
-    text_loader.load()
-
-    register_model(
-        model_name="text_detector",
-        metadata=text_loader.get_metadata(),
-    )
-
-    print("✅ Text Model Loaded")
+    try:
+        load_text_models()
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).error("Text model startup failed (%s). Check local weights and policy.", type(exc).__name__)
+    else:
+        print("✅ Text Models Loaded")
 
     print("=" * 60)
     print("Startup Completed Successfully")

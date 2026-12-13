@@ -7,6 +7,21 @@ const api = axios.create({
   timeout: 60000,
 });
 
+export function getApiErrorMessage(error: unknown): string {
+  if (axios.isAxiosError(error)) {
+    const detail = error.response?.data?.detail;
+    if (typeof detail === "string") return detail;
+    if (error.code === "ECONNABORTED") return "The request timed out. Please try again.";
+    if (!error.response) return "Unable to reach the server. Check your connection and try again.";
+    if (error.response.status === 401) return "Your session has expired. Please sign in again.";
+    if (error.response.status === 403) return "You do not have permission to perform this action.";
+    if (error.response.status === 413) return "The selected file is too large.";
+    if (error.response.status === 422) return "Please check the submitted information and try again.";
+    if (error.response.status >= 500) return "The server could not complete the request. Please try again.";
+  }
+  return "Something went wrong. Please try again.";
+}
+
 // ----------------------------------------------------
 // Request Interceptor
 // ----------------------------------------------------
@@ -18,14 +33,6 @@ api.interceptors.request.use(
 
       const token = localStorage.getItem("access_token");
 
-      console.log("====================================");
-      console.log(
-        "🚀 Request:",
-        config.method?.toUpperCase(),
-        config.url
-      );
-      console.log("🌐 Base URL:", config.baseURL);
-
       if (token) {
 
         config.headers = config.headers ?? {};
@@ -33,13 +40,6 @@ api.interceptors.request.use(
         config.headers.Authorization = `Bearer ${token}`;
 
       }
-
-      console.log(
-        "🔑 Authorization:",
-        config.headers?.Authorization
-      );
-
-      console.log("====================================");
 
     }
 
@@ -55,45 +55,14 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
 
-  (response) => {
-
-    console.log(
-      "✅ Response:",
-      response.status,
-      response.config.url
-    );
-
-    return response;
-
-  },
+  (response) => response,
 
   (error) => {
 
-    console.error("====================================");
-    console.error("❌ API ERROR");
-    console.error(
-      "URL:",
-      error.config?.url
-    );
-    console.error(
-      "Status:",
-      error.response?.status
-    );
-    console.error(
-      "Response:",
-      error.response?.data
-    );
-    console.error("====================================");
-
     if (error.response?.status === 401) {
-
-      console.warn(
-        "Authentication expired. Redirecting to login..."
-      );
-
       localStorage.removeItem("access_token");
 
-      if (typeof window !== "undefined") {
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
         window.location.href = "/login";
       }
 

@@ -1,9 +1,13 @@
+import os
+import secrets
 from datetime import datetime, timedelta
 
 from jose import JWTError
 from jose import jwt
 
-SECRET_KEY = "change_this_to_a_long_random_secret_key"
+# For local one-process development, a restart signs out existing sessions.
+# Set a shared, persistent secret in the environment for multiple workers.
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or secrets.token_urlsafe(48)
 
 ALGORITHM = "HS256"
 

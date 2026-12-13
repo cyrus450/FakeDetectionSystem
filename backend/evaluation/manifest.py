@@ -5,9 +5,9 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Mapping
 
 
 @dataclass(frozen=True)
@@ -22,6 +22,7 @@ class DatasetRecord:
     transformations: tuple[str, ...] = ()
     sha256: str | None = None
     group_id: str | None = None
+    metadata: dict[str, object] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, object]:
         data = asdict(self)
@@ -48,6 +49,7 @@ def build_record(
     generator_family: str | None = None,
     transformations: Iterable[str] = (),
     group_id: str | None = None,
+    metadata: Mapping[str, object] | None = None,
 ) -> DatasetRecord:
     """Build a record from an existing file without guessing its metadata."""
 
@@ -67,6 +69,7 @@ def build_record(
         transformations=tuple(transformations),
         sha256=content_hash,
         group_id=group_id or content_hash,
+        metadata=dict(metadata or {}),
     )
 
 
@@ -90,6 +93,7 @@ def write_manifest(records: Iterable[DatasetRecord], path: str | Path) -> Path:
             writer.writeheader()
             for row in rows:
                 row["transformations"] = json.dumps(row["transformations"])
+                row["metadata"] = json.dumps(row["metadata"], sort_keys=True)
                 writer.writerow(row)
         return destination
 
@@ -119,6 +123,12 @@ def _record_from_row(row: dict[str, object]) -> DatasetRecord:
     if not isinstance(transformations, list | tuple):
         raise ValueError("transformations must be a list")
 
+    metadata = row.get("metadata") or {}
+    if isinstance(metadata, str):
+        metadata = json.loads(metadata) if metadata else {}
+    if not isinstance(metadata, dict):
+        raise ValueError("metadata must be an object")
+
     def optional(name: str) -> str | None:
         value = row.get(name)
         return str(value) if value not in (None, "") else None
@@ -137,4 +147,5 @@ def _record_from_row(row: dict[str, object]) -> DatasetRecord:
         transformations=tuple(str(item) for item in transformations),
         sha256=optional("sha256"),
         group_id=optional("group_id"),
+        metadata=metadata,
     )

@@ -6,11 +6,14 @@ import {
   useContext,
   useEffect,
   useState,
+  useCallback,
 } from "react";
 
 import HistoryService from "@/services/history.service";
 
 import { HistoryItem } from "@/types/history";
+import { useAuth } from "@/hooks/use-auth";
+import { getApiErrorMessage } from "@/lib/api";
 
 interface HistoryContextType {
 
@@ -39,6 +42,8 @@ export function HistoryProvider({
 
 }: Props) {
 
+  const { token, loading: authLoading } = useAuth();
+
   const [history, setHistory] =
     useState<HistoryItem[]>([]);
 
@@ -48,7 +53,14 @@ export function HistoryProvider({
   const [error, setError] =
     useState("");
 
-  const refreshHistory = async () => {
+  const refreshHistory = useCallback(async () => {
+
+    if (!token) {
+      setHistory([]);
+      setError("");
+      setLoading(false);
+      return;
+    }
 
     try {
 
@@ -63,11 +75,7 @@ export function HistoryProvider({
 
     } catch (err) {
 
-      console.error(err);
-
-      setError(
-        "Failed to load history."
-      );
+      setError(getApiErrorMessage(err));
 
     } finally {
 
@@ -75,13 +83,15 @@ export function HistoryProvider({
 
     }
 
-  };
+  }, [token]);
 
   useEffect(() => {
+    if (!authLoading) {
+      const task = window.setTimeout(() => { void refreshHistory(); }, 0);
+      return () => window.clearTimeout(task);
+    }
 
-    refreshHistory();
-
-  }, []);
+  }, [authLoading, refreshHistory]);
 
   return (
 

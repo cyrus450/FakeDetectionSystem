@@ -12,7 +12,8 @@ def save_detection_result(
     model_name: str,
     media_type: str,
     upload_id: Optional[int] = None,
-    input_text: Optional[str] = None
+    input_text: Optional[str] = None,
+    *, commit: bool = True,
 ) -> DetectionResult:
 
     detection = DetectionResult(
@@ -26,8 +27,10 @@ def save_detection_result(
 
     db.add(detection)
 
-    db.commit()
-
-    db.refresh(detection)
+    if commit:
+        db.commit()
+        db.refresh(detection)
+    else:
+        db.flush()
 
     return detection

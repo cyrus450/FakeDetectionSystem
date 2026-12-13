@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import Card from "@/components/ui/card";
 
 import {
@@ -12,6 +14,9 @@ import {
 } from "lucide-react";
 
 interface Detection {
+  detection_id?: number;
+  report_available?: boolean;
+  image_label?: string | null;
 
   filename: string;
 
@@ -21,7 +26,7 @@ interface Detection {
 
   prediction: string;
 
-  confidence: number;
+  confidence: number | null;
 
   model_name: string;
 
@@ -136,7 +141,7 @@ export default function DetectionTable({
     <Card
       hover={false}
       padding="none"
-      className="overflow-hidden"
+      className="overflow-x-auto"
     >
 
       <table className="w-full">
@@ -158,7 +163,7 @@ export default function DetectionTable({
             </th>
 
             <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              Confidence
+              Model score
             </th>
 
             <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
@@ -188,7 +193,10 @@ export default function DetectionTable({
 
                 <td className="px-6 py-5 font-medium text-white">
 
-                  {item.filename}
+                  <span className="block max-w-60 truncate" title={item.filename}>{item.filename}</span>
+                  {item.report_available && item.detection_id ? (
+                    <Link className="mt-1 inline-block text-sm text-violet-300 hover:text-white" href={`/history/${item.media_type === "text" ? "text" : "image"}/${item.detection_id}`}>View report →</Link>
+                  ) : (item.media_type === "image" || item.media_type === "text") && <span className="block text-xs text-slate-400">Summary only</span>}
 
                 </td>
 
@@ -210,13 +218,15 @@ export default function DetectionTable({
 
                 <td className="px-6 py-5">
 
-                  {item.prediction.toLowerCase() === "fake" ? (
+                  {item.prediction.toLowerCase() === "inconclusive" ? (
+                    <span className="rounded-full bg-amber-500/15 px-4 py-2 text-amber-400">{item.image_label || "Inconclusive"}</span>
+                  ) : item.prediction.toLowerCase() === "fake" ? (
 
                     <span className="inline-flex items-center gap-2 rounded-full bg-red-500/15 px-4 py-2 text-sm font-medium text-red-400">
 
                       <ShieldAlert size={16} />
 
-                      Fake
+                      {item.image_label || (item.confidence==null?"Signed AI":item.media_type === "text" ? "Likely AI" : "Fake")}
 
                     </span>
 
@@ -226,7 +236,7 @@ export default function DetectionTable({
 
                       <ShieldCheck size={16} />
 
-                      Authentic
+                      {item.image_label || (item.media_type === "text" ? "Likely human" : item.media_type==="image"?"Likely photographic":"Authentic")}
 
                     </span>
 
@@ -236,7 +246,7 @@ export default function DetectionTable({
 
                 <td className="px-6 py-5 font-semibold text-cyan-400">
 
-                  {(item.confidence * 100).toFixed(2)}%
+                  {item.confidence==null?"Verified declaration":(item.confidence * 100).toFixed(2)+"%"}
 
                 </td>
 
@@ -248,7 +258,7 @@ export default function DetectionTable({
 
                 <td className="px-6 py-5 text-zinc-400">
 
-                  {new Date(item.created_at).toLocaleString()}
+                  {new Date(/(Z|[+-]\d\d:\d\d)$/.test(item.created_at) ? item.created_at : item.created_at + "Z").toLocaleString()}
 
                 </td>
 

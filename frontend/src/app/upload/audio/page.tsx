@@ -9,7 +9,7 @@ export default function AudioUploadPage() {
       title="Audio Detection"
       description="Upload an audio recording to detect AI-generated or manipulated speech."
     >
-      <UploadCard />
+      <UploadCard modality="audio" />
     </UploadLayout>
   );
 }

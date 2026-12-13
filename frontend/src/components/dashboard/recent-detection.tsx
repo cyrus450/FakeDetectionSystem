@@ -1,6 +1,7 @@
 "use client";
 
 import DetectionTable from "./detection-table";
+import Link from "next/link";
 
 import SectionHeader from "@/components/ui/section-header";
 
@@ -9,7 +10,7 @@ interface Detection {
   file_type: string;
   media_type?: string;
   prediction: string;
-  confidence: number;
+  confidence: number | null;
   model_name: string;
   created_at: string;
 }
@@ -32,9 +33,9 @@ export default function RecentDetection({
           className="mb-0"
         />
 
-        <button className="h-11 rounded-2xl border border-white/10 bg-zinc-900 px-5 text-sm font-semibold text-white transition hover:bg-zinc-800">
+        <Link href="/history" className="inline-flex h-11 items-center rounded-2xl border border-white/10 bg-zinc-900 px-5 text-sm font-semibold text-white transition hover:bg-zinc-800">
           View All
-        </button>
+        </Link>
 
       </div>
 

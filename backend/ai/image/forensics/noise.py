@@ -27,6 +27,9 @@ class NoiseAnalyzer:
             cv2.COLOR_BGR2GRAY,
         )
 
+        return self.measure(gray)
+
+    def measure(self, gray):
         # ----------------------------------------
         # Estimate Noise
         # ----------------------------------------

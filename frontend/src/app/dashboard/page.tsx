@@ -1,136 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import AppShell from "@/components/layout/app-shell";
-
-import DashboardService from "@/services/dashboard.service";
-
 import WelcomeBanner from "@/components/dashboard/welcome-banner";
 import StatsGrid from "@/components/dashboard/stats-grid";
 import QuickActions from "@/components/dashboard/quick-actions";
-import RecentDetections from "@/components/dashboard/recent-detection";
+import RecentDetection from "@/components/dashboard/recent-detection";
 import StatusPanel from "@/components/dashboard/status-panel";
-
-interface LatestDetection {
-  filename: string;
-  file_type: string;
-  media_type: string;
-  prediction: string;
-  confidence: number;
-  model_name: string;
-  created_at: string;
-}
-
-interface SystemStatus {
-  backend: string;
-  database: string;
-  models_loaded: number;
-  total_models: number;
-  detection_engine: string;
-  last_updated: string;
-}
-
-interface DashboardData {
-  total_uploads: number;
-  total_predictions: number;
-
-  real_images: number;
-  fake_images: number;
-
-  image_count: number;
-  video_count: number;
-  audio_count: number;
-  text_count: number;
-
-  average_confidence: number;
-
-  latest_detection: LatestDetection | null;
-
-  recent_detections: LatestDetection[];
-
-  system_status: SystemStatus;
-}
+import { Button } from "@/components/ui/button";
+import DashboardService from "@/services/dashboard.service";
+import { getApiErrorMessage } from "@/lib/api";
+import type { DashboardData } from "@/types/dashboard";
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<DashboardData | null>(null);
-
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    loadDashboard();
-  }, []);
-
-  async function loadDashboard() {
+  const loadDashboard = useCallback(async () => {
+    setLoading(true);
+    setError("");
     try {
-      const response =
-        await DashboardService.getStatistics();
-
-      setStats(response);
-    } catch (error) {
-      console.error(
-        "Dashboard Error:",
-        error
-      );
+      setStats(await DashboardService.getStatistics());
+    } catch (requestError) {
+      setError(getApiErrorMessage(requestError));
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-[#050816]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-14 w-14 animate-spin rounded-full border-4 border-violet-500 border-t-transparent" />
+  useEffect(() => {
+    const task = window.setTimeout(() => { void loadDashboard(); }, 0);
+    return () => window.clearTimeout(task);
+  }, [loadDashboard]);
 
-          <p className="text-lg text-zinc-400">
-            Loading Dashboard...
-          </p>
-        </div>
-      </div>
-    );
-  }
+  return <AppShell>{loading ? <LoadingState /> : error || !stats ? <FailureState error={error || "Dashboard data is unavailable."} retry={loadDashboard} /> : <div className="mx-auto max-w-[1550px] space-y-6"><div className="flex justify-end"><Button variant="outline" onClick={loadDashboard}>Refresh</Button></div><WelcomeBanner /><StatsGrid stats={stats} /><QuickActions /><RecentDetection detections={stats.recent_detections} /><StatusPanel status={stats.system_status} /></div>}</AppShell>;
+}
 
-  if (!stats) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-[#050816]">
-        <div className="rounded-2xl border border-red-500/20 bg-red-500/10 px-8 py-6 text-center">
-          <h2 className="text-2xl font-bold text-red-500">
-            Dashboard Failed to Load
-          </h2>
+function LoadingState() {
+  return <div className="flex min-h-[60vh] items-center justify-center text-zinc-400">Loading dashboard…</div>;
+}
 
-          <p className="mt-2 text-zinc-400">
-            Unable to fetch dashboard statistics.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <AppShell>
-      <div className="mx-auto max-w-[1550px] space-y-6">
-
-        {/* Welcome Banner */}
-        <WelcomeBanner />
-
-        {/* Statistics */}
-        <StatsGrid stats={stats} />
-
-        {/* Quick Actions */}
-        <QuickActions />
-
-        {/* Recent Detections */}
-        <RecentDetections
-          detections={stats.recent_detections}
-        />
-
-        {/* Platform Status */}
-        <StatusPanel
-          status={stats.system_status}
-        />
-
-      </div>
-    </AppShell>
-  );
+function FailureState({ error, retry }: { error: string; retry: () => void }) {
+  return <div className="flex min-h-[60vh] items-center justify-center"><div className="max-w-md rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-center"><h2 className="text-xl font-bold text-red-300">Dashboard unavailable</h2><p className="mt-2 text-zinc-300">{error}</p><Button className="mt-5" onClick={retry}>Try again</Button></div></div>;
 }

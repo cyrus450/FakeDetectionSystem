@@ -26,7 +26,7 @@ class LandmarkAnalyzer:
         # 106 Landmarks
         # -----------------------------------------
 
-        if hasattr(face, "landmark_2d_106"):
+        if getattr(face, "landmark_2d_106", None) is not None:
 
             landmarks = face.landmark_2d_106
 
@@ -44,7 +44,7 @@ class LandmarkAnalyzer:
         # 5 Landmarks
         # -----------------------------------------
 
-        if hasattr(face, "kps"):
+        if getattr(face, "kps", None) is not None:
 
             landmarks = face.kps
 

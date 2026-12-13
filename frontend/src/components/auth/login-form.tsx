@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { useAuth } from "@/hooks/use-auth";
+import { getApiErrorMessage } from "@/lib/api";
 
 export default function LoginForm() {
 
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const { login } = useAuth();
 
@@ -39,16 +41,11 @@ export default function LoginForm() {
         password
       );
 
-      // Redirect to Dashboard
-      router.push("/dashboard");
+      router.replace(searchParams.get("next") || "/dashboard");
 
     } catch (err) {
 
-      console.error(err);
-
-      setError(
-        "Invalid email or password."
-      );
+      setError(getApiErrorMessage(err));
 
     } finally {
 

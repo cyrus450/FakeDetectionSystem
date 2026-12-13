@@ -24,8 +24,8 @@ class FaceQualityAnalyzer:
 
         x1 = max(0, x1)
         y1 = max(0, y1)
-        x2 = min(w, x2)
-        y2 = min(h, y2)
+        x2 = max(0, min(w, x2))
+        y2 = max(0, min(h, y2))
 
         crop = image[
             y1:y2,
@@ -34,23 +34,7 @@ class FaceQualityAnalyzer:
 
         if crop.size == 0:
 
-            return {
-
-                "blur": 0.0,
-
-                "brightness": 0.0,
-
-                "contrast": 0.0,
-
-                "sharpness": 0.0,
-
-                "resolution": 0,
-
-                "face_width": 0,
-
-                "face_height": 0,
-
-            }
+            return {"status": "empty_crop", "face_width": 0, "face_height": 0, "resolution": 0}
 
         gray = cv2.cvtColor(
             crop,
@@ -70,16 +54,9 @@ class FaceQualityAnalyzer:
             gray.std()
         )
 
-        sharpness = float(
-            np.mean(
-                cv2.Sobel(
-                    gray,
-                    cv2.CV_64F,
-                    1,
-                    1,
-                )
-            )
-        )
+        gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0)
+        gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1)
+        sharpness = float(np.hypot(gx, gy).mean())
 
         face_width = x2 - x1
         face_height = y2 - y1

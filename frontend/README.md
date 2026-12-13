@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web application
 
-## Getting Started
+[Project setup](../README.md#first-installation) · [Recovery guide](../docs/operations.md#ports-and-restarts) · [API guide](../docs/api.md)
 
-First, run the development server:
+The Next.js App Router serves the dashboard, authenticated uploads, history and reports. Start the FastAPI backend in a separate terminal. From this directory, install dependencies once and start development.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```zsh
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [the app](http://127.0.0.1:3000). The [client configuration](src/lib/constants.ts) defaults to `http://127.0.0.1:8000`. For a custom API port, set `NEXT_PUBLIC_API_URL` before starting development or building. This value is visible in the browser. Store private configuration on the server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to make changes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Pages and layouts](src/app) handle navigation and route-specific flows.
+- [Components](src/components) render the evidence, forms and reports.
+- [Context](src/context) and [hooks](src/hooks) share application state.
+- [Services](src/services) handle requests. Check the matching [types](src/types) and [server routes](../backend/api) whenever a response changes.
 
-## Learn More
+## Verify a change
 
-To learn more about Next.js, take a look at the following resources:
+Stop the development server first. Run the following from `frontend`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```zsh
+npm run lint
+npm run build
+npm run start -- --hostname 127.0.0.1 --port 3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Sign in with a test account. Analyze a photo and a piece of English prose. Reopen both from history and compare the saved evidence with the downloaded PDF and JSON. Check the text redaction option, the image feedback form and the mobile layout. For API failures use [Swagger](http://127.0.0.1:8000/docs).
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the [earlier frontend checkpoint](../docs/frontend-checkpoint.md) for the initial navigation and upload work.

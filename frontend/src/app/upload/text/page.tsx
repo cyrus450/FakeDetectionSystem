@@ -1,15 +1,12 @@
 "use client";
 
-import UploadLayout from "@/components/upload/upload-layout";
-import UploadCard from "@/components/upload/upload-card";
+import AppShell from "@/components/layout/app-shell";
+import TextWorkspace from "@/components/upload/text-workspace";
 
 export default function TextUploadPage() {
   return (
-    <UploadLayout
-      title="Text Detection"
-      description="Upload a text document to detect AI-generated or human-written content."
-    >
-      <UploadCard />
-    </UploadLayout>
+    <AppShell>
+      <TextWorkspace />
+    </AppShell>
   );
 }

@@ -1,15 +1,12 @@
 "use client";
 
-import UploadLayout from "@/components/upload/upload-layout";
-import UploadCard from "@/components/upload/upload-card";
+import AppShell from "@/components/layout/app-shell";
+import ImageWorkspace from "@/components/upload/image-workspace";
 
 export default function ImageUploadPage() {
   return (
-    <UploadLayout
-      title="Image Detection"
-      description="Upload an image and let our AI determine whether it is authentic or AI-generated."
-    >
-      <UploadCard />
-    </UploadLayout>
+    <AppShell>
+      <ImageWorkspace />
+    </AppShell>
   );
 }

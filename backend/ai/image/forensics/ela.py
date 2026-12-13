@@ -20,7 +20,7 @@ class ErrorLevelAnalyzer:
         quality: int = 90,
     ):
 
-        image = Image.open(image_path).convert("RGB")
+        image = image_path if isinstance(image_path, Image.Image) else Image.open(image_path).convert("RGB")
 
         buffer = BytesIO()
 
@@ -49,11 +49,7 @@ class ErrorLevelAnalyzer:
 
         )
 
-        if max_diff == 0:
-
-            max_diff = 1
-
-        scale = 255.0 / max_diff
+        scale = 255.0 / max(1, max_diff)
 
         ela_image = ImageEnhance.Brightness(
             diff

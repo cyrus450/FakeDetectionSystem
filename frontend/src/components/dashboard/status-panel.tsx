@@ -52,11 +52,7 @@ export default function StatusPanel({
     },
   ];
 
-  const platformHealthy =
-    status.backend === "Online" &&
-    status.database === "Connected" &&
-    status.models_loaded === status.total_models &&
-    status.detection_engine === "Running";
+  const platformHealthy = status.backend === "Online" && status.database === "Connected" && status.detection_engine === "Running";
 
   return (
     <section className="space-y-6">
@@ -162,14 +158,14 @@ export default function StatusPanel({
 
             <div className="mt-10">
 
-              <h1 className="text-5xl font-black text-green-400">
-                {platformHealthy ? "100%" : "75%"}
+              <h1 className={`text-3xl font-black ${platformHealthy ? "text-green-400" : "text-amber-300"}`}>
+                {platformHealthy ? "Operational" : "Needs attention"}
               </h1>
 
               <p className="mt-3 text-zinc-400">
                 {platformHealthy
-                  ? "All services operational"
-                  : "Some services require attention"}
+                  ? "Live backend status reports the required services are available."
+                  : "Review the live service statuses shown here."}
               </p>
 
             </div>

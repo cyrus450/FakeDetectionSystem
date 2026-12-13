@@ -42,17 +42,10 @@ class FaceGeometryAnalyzer:
 
     ):
 
-        if not hasattr(
-
-            face,
-
-            "kps",
-
-        ):
+        landmarks = getattr(face, "kps", None)
+        if landmarks is None or len(landmarks) < 5:
 
             return {}
-
-        landmarks = face.kps
 
         left_eye = landmarks[0]
 
@@ -143,6 +136,9 @@ class FaceGeometryAnalyzer:
             face.bbox[1]
 
         )
+
+        if face_height <= 0 or face_width <= 0:
+            return {}
 
         aspect_ratio = (
 

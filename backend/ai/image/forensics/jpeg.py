@@ -1,101 +1,34 @@
-"""
-JPEG Compression Artifact Analyzer
+"""Measure native JPEG grid boundary differences on the native sampling grid."""
 
-Analyzes JPEG compression quality and block artifacts.
-"""
-
-from pathlib import Path
-
-import cv2
 import numpy as np
+from PIL import Image
+
+from ..preprocessing import primary_image_format
 
 
 class JPEGArtifactAnalyzer:
+    def analyze(self, image_path):
+        with Image.open(image_path) as image:
+            if primary_image_format(image) != "JPEG":
+                return self.measure(None)
+            return self.measure(np.asarray(image.convert("L")))
 
-    def analyze(
-        self,
-        image_path: str | Path,
-    ):
-
-        image = cv2.imread(str(image_path))
-
-        if image is None:
-            raise FileNotFoundError(image_path)
-
-        gray = cv2.cvtColor(
-            image,
-            cv2.COLOR_BGR2GRAY,
-        )
-
-        height, width = gray.shape
-
-        vertical = []
-        horizontal = []
-
-        # ------------------------------------------
-        # Vertical JPEG Block Boundaries
-        # ------------------------------------------
-
-        for x in range(8, width, 8):
-
-            diff = np.abs(
-
-                gray[:, x].astype(np.int32)
-
-                -
-
-                gray[:, x - 1].astype(np.int32)
-
-            )
-
-            vertical.append(
-                np.mean(diff)
-            )
-
-        # ------------------------------------------
-        # Horizontal JPEG Block Boundaries
-        # ------------------------------------------
-
-        for y in range(8, height, 8):
-
-            diff = np.abs(
-
-                gray[y, :].astype(np.int32)
-
-                -
-
-                gray[y - 1, :].astype(np.int32)
-
-            )
-
-            horizontal.append(
-                np.mean(diff)
-            )
-
-        vertical = np.array(vertical)
-
-        horizontal = np.array(horizontal)
-
-        return {
-
-            "vertical_block_score":
-                float(vertical.mean()),
-
-            "horizontal_block_score":
-                float(horizontal.mean()),
-
-            "jpeg_artifact_score":
-                float(
-                    (vertical.mean() + horizontal.mean()) / 2
-                ),
-
-            "vertical_std":
-                float(vertical.std()),
-
-            "horizontal_std":
-                float(horizontal.std()),
-
-        }
+    def measure(self, gray):
+        result = dict.fromkeys(("vertical_block_score", "horizontal_block_score",
+                                "vertical_std", "horizontal_std", "jpeg_artifact_score"))
+        if gray is None:
+            return {**result, "status": "not_applicable"}
+        gray = gray.astype(np.int16)
+        means = []
+        for name, rows in (("vertical", gray.T), ("horizontal", gray)):
+            indexes = np.arange(8, len(rows), 8)
+            if indexes.size:
+                diffs = np.abs(rows[indexes] - rows[indexes - 1]).mean(axis=1)
+                result[f"{name}_block_score"] = float(diffs.mean())
+                result[f"{name}_std"] = float(diffs.std())
+                means.append(float(diffs.mean()))
+        result["jpeg_artifact_score"] = float(np.mean(means)) if means else None
+        return {**result, "status": "measured" if means else "insufficient_pixels"}
 
 
 jpeg_analyzer = JPEGArtifactAnalyzer()

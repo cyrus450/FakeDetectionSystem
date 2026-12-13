@@ -24,12 +24,9 @@ def get_current_user(
             detail="Authentication required."
         )
 
-    print("\n========== AUTH DEBUG ==========")
-    print("Credentials:", credentials)
 
     payload = decode_access_token(credentials.credentials)
 
-    print("Decoded Payload:", payload)
 
     if payload is None:
         raise HTTPException(
@@ -50,7 +47,6 @@ def get_current_user(
         email=email
     )
 
-    print("Database User:", user)
 
     if user is None:
         raise HTTPException(
@@ -58,6 +54,5 @@ def get_current_user(
             detail="User not found."
         )
 
-    print("========== AUTH SUCCESS ==========\n")
 
     return user

@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "encoder": "afa0c0a3cd94c753187600c52ae6bbe6d73ca1c3d321c2a8c6831bc1eecc050e",
+  "generation": {
+    "head_sha256": "f1448e79092682e1de61321417a1f916ac4ea9d6f259ed9c7d006f85886b3fe6",
+    "originals": 344,
+    "development_brier": {
+      "raw": 0.18923247588337375,
+      "scaled": 0.18128708689887071,
+      "combined": 0.18241222826181475
+    },
+    "selected": "scaled",
+    "weights": [
+      0.8241378568746843,
+      0.0,
+      0.46065253756068963
+    ]
+  },
+  "portrait": {
+    "head_sha256": "06d66c013e4e0cd32745a4b898acdcafc10eb26c0ca56cdc4ed98eb3600ebc08",
+    "originals": 288,
+    "development_brier": {
+      "raw": 0.18016968946612769,
+      "scaled": 0.16650284867621717,
+      "combined": 0.16702007151136153
+    },
+    "selected": "scaled",
+    "weights": [
+      0.5550650080220602,
+      0.0,
+      -0.426041568915964
+    ]
+  }
+}

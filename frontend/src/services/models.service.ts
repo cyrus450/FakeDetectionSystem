@@ -8,38 +8,13 @@ class ModelsService {
 
   async getModels(): Promise<ModelsResponse> {
 
-    try {
+    const response = await api.get<ModelsResponse>(API_ENDPOINTS.MODELS);
 
-      const response =
-        await api.get<ModelsResponse>(
-          API_ENDPOINTS.MODELS
-        );
-
-      return response.data;
-
-    }
-
-    catch (error) {
-
-      console.error(
-        "Failed to load models",
-        error
-      );
-
-      return {
-
-        total_models: 0,
-
-        loaded_models: 0,
-
-        models: [],
-
-      };
-
-    }
+    return response.data;
 
   }
 
 }
 
-export default new ModelsService();
+const modelsService = new ModelsService();
+export default modelsService;

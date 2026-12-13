@@ -1,88 +1,29 @@
-"""
-Face Analysis Pipeline
+"""Localize faces and describe their geometry without assigning authenticity."""
 
-Runs every face analysis module and
-returns a single structured report.
-"""
-
-from pathlib import Path
-
+import logging
 import cv2
+import numpy as np
 
-from backend.ai.image.face.inference import (
-    face_inference,
-)
-
-from backend.ai.image.face.landmarks import (
-    landmark_analyzer,
-)
-
-from backend.ai.image.face.quality import (
-    face_quality,
-)
-
-from backend.ai.image.face.consistency import (
-    face_geometry,
-)
+from .detector import face_detector
+from .landmarks import landmark_analyzer
+from .quality import face_quality
+from .consistency import face_geometry
 
 
 class FacePipeline:
-
-    def analyze(
-        self,
-        image_path: str | Path,
-    ):
-
-        image = cv2.imread(
-            str(image_path)
-        )
-
-        result = face_inference.analyze(
-            image_path
-        )
-
-        report = []
-
-        for face in result["faces"]:
-
-            report.append(
-
-                {
-
-                    "quality":
-
-                        face_quality.analyze(
-                            image,
-                            face,
-                        ),
-
-                    "geometry":
-
-                        face_geometry.analyze(
-                            face,
-                        ),
-
-                    "landmarks":
-
-                        landmark_analyzer.extract(
-                            face,
-                        ),
-
-                }
-
-            )
-
-        return {
-
-            "faces_detected":
-
-                result["faces_detected"],
-
-            "faces":
-
-                report,
-
-        }
+    def analyze(self, source):
+        image = source if isinstance(source, np.ndarray) else cv2.imread(str(source))
+        try:
+            raw = face_detector.detect(image)
+            faces = [{"bbox": face.bbox.tolist(), "confidence": float(face.det_score),
+                      "quality": face_quality.analyze(image, face), "geometry": face_geometry.analyze(face),
+                      "landmarks": landmark_analyzer.extract(face)} for face in raw]
+        except Exception:
+            # Optional ONNX providers have their own exception hierarchy.
+            logging.getLogger(__name__).warning("Face analysis unavailable", exc_info=True)
+            return {"status": "unavailable", "faces_detected": None, "faces": []}
+        return {"status": "measured", "faces_detected": len(faces), "faces": faces,
+                "coordinate_size": [image.shape[1], image.shape[0]]}
 
 
 face_pipeline = FacePipeline()

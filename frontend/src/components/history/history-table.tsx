@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { HistoryItem } from "@/types/history";
 
 interface HistoryTableProps {
@@ -9,6 +11,7 @@ interface HistoryTableProps {
 function getPredictionColor(prediction: string) {
   const value = prediction.toLowerCase();
 
+  if (value === "inconclusive") return "bg-amber-500/20 text-amber-400 border-amber-500/30";
   if (value === "real") {
     return "bg-green-500/20 text-green-400 border-green-500/30";
   }
@@ -84,7 +87,7 @@ export default function HistoryTable({
               </th>
 
               <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-300">
-                Confidence
+                Model score
               </th>
 
               <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-300">
@@ -111,7 +114,10 @@ export default function HistoryTable({
                 <td className="px-6 py-5">
 
                   <div className="font-medium text-white">
-                    {item.filename}
+                    <span className="block max-w-60 truncate" title={item.filename}>{item.filename}</span>
+                  {item.report_available && item.detection_id ? (
+                    <Link className="mt-1 inline-block text-sm text-violet-300 hover:text-white" href={`/history/${item.media_type === "text" ? "text" : "image"}/${item.detection_id}`}>View report →</Link>
+                  ) : (item.media_type === "image" || item.media_type === "text") && <span className="block text-xs text-slate-400">Summary only</span>}
                   </div>
 
                 </td>
@@ -131,14 +137,14 @@ export default function HistoryTable({
                       item.prediction
                     )}`}
                   >
-                    {item.prediction}
+                    {item.image_label || (item.confidence==null?"Signed AI":item.media_type==="text" && item.prediction.toLowerCase()!=="inconclusive" ? item.prediction.toLowerCase()==="fake"?"Likely AI":"Likely human" : item.prediction)}
                   </span>
 
                 </td>
 
                 <td className="px-6 py-5">
 
-                  <div className="flex items-center gap-3">
+                  {item.confidence==null ? <span className="text-teal-300">Verified declaration</span> : <div className="flex items-center gap-3">
 
                     <div className="h-2 w-36 rounded-full bg-zinc-700">
 
@@ -153,11 +159,11 @@ export default function HistoryTable({
 
                     <span className="text-sm text-white">
 
-                      {(item.confidence * 100).toFixed(1)}%
+                      {(item.confidence * 100).toFixed(2)}%
 
                     </span>
 
-                  </div>
+                  </div>}
 
                 </td>
 
@@ -169,7 +175,7 @@ export default function HistoryTable({
 
                 <td className="px-6 py-5 text-sm text-zinc-400">
 
-                  {new Date(item.created_at).toLocaleString()}
+                  {new Date(/(Z|[+-]\d\d:\d\d)$/.test(item.created_at) ? item.created_at : item.created_at + "Z").toLocaleString()}
 
                 </td>
 

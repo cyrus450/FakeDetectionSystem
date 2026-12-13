@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  CircleHelp,
   ShieldAlert,
   ShieldCheck,
   BrainCircuit,
@@ -8,40 +9,47 @@ import {
   Hash,
 } from "lucide-react";
 
+
 import Card from "@/components/ui/card";
 
 import { DetectionResponse } from "@/services/upload.service";
 
 interface UploadResultProps {
   result: DetectionResponse;
+  filename?: string;
+  mediaType?: string;
 }
 
 export default function UploadResult({
   result,
+  filename,
+  mediaType,
 }: UploadResultProps) {
 
+  const review = result.prediction.toLowerCase() === "inconclusive";
   const isFake =
     result.prediction.toLowerCase() === "fake";
 
   return (
 
     <Card
+      aria-label="Analysis result"
       hover={false}
       glow
       className="space-y-8"
     >
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
 
         <div
           className={`flex h-16 w-16 items-center justify-center rounded-2xl ${
-            isFake
+            review ? "bg-amber-500/15" : isFake
               ? "bg-red-500/15"
               : "bg-emerald-500/15"
           }`}
         >
 
-          {isFake ? (
+          {review ? <CircleHelp size={34} className="text-amber-400" /> : isFake ? (
 
             <ShieldAlert
               size={34}
@@ -61,9 +69,9 @@ export default function UploadResult({
 
         <div>
 
-          <h2 className="text-3xl font-bold text-white">
+          <h2 className="text-xl font-bold text-white sm:text-3xl">
 
-            {isFake
+            {review ? "Inconclusive · manual review" : isFake
               ? "Fake Content Detected"
               : "Authentic Content"}
 
@@ -89,7 +97,7 @@ export default function UploadResult({
 
           <h3
             className={`mt-3 text-2xl font-bold ${
-              isFake
+              review ? "text-amber-400" : isFake
                 ? "text-red-400"
                 : "text-emerald-400"
             }`}
@@ -118,7 +126,7 @@ export default function UploadResult({
 
           <h3 className="mt-3 text-2xl font-bold text-white">
 
-            {(result.confidence * 100).toFixed(2)}%
+            {result.confidence==null?"Signed declaration":(result.confidence * 100).toFixed(2)+"%"}
 
           </h3>
 
@@ -176,7 +184,7 @@ export default function UploadResult({
 
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
+      {!result.report && <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
 
         <p className="text-sm text-zinc-500">
 
@@ -190,7 +198,15 @@ export default function UploadResult({
 
         </p>
 
+      </div>}
+
+      <div className="grid gap-4 text-sm text-zinc-400 [overflow-wrap:anywhere] sm:grid-cols-2">
+        <p><span className="text-zinc-500">File:</span> {filename ?? "Uploaded file"}</p>
+        <p><span className="text-zinc-500">Media:</span> {result.media_type ?? mediaType ?? "Not provided"}</p>
+        <p><span className="text-zinc-500">Model:</span> {result.model_name ?? "Not provided"}</p>
       </div>
+
+
 
     </Card>
 

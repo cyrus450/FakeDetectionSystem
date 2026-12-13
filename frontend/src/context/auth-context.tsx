@@ -1,162 +1,64 @@
 "use client";
 
-import {
-  createContext,
-  useState,
-  useEffect,
-  ReactNode,
-} from "react";
+import { createContext, ReactNode, useCallback, useEffect, useState } from "react";
 
 import AuthService from "@/services/auth.service";
+import { AuthContextType, User } from "@/types/auth";
 
-import {
-  AuthContextType,
-  User,
-} from "@/types/auth";
+export const AuthContext = createContext<AuthContextType | null>(null);
 
-export const AuthContext =
-  createContext<AuthContextType | null>(null);
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-interface Props {
-  children: ReactNode;
-}
-
-export function AuthProvider({
-  children,
-}: Props) {
-
-  const [user, setUser] =
-    useState<User | null>(null);
-
-  const [token, setToken] =
-    useState<string | null>(null);
-
-  const [loading, setLoading] =
-    useState(true);
-
-  // ----------------------------
-  // Restore Session
-  // ----------------------------
-
-  useEffect(() => {
-
-    const storedToken =
-      AuthService.getToken();
-
-    if (storedToken) {
-
-      setToken(storedToken);
-
-      refreshUser();
-
-    } else {
-
-      setLoading(false);
-
-    }
-
+  const logout = useCallback(() => {
+    AuthService.logout();
+    setUser(null);
+    setToken(null);
   }, []);
 
-  // ----------------------------
-  // Login
-  // ----------------------------
+  const refreshUser = useCallback(async () => {
+    const response = await AuthService.me();
+    setUser(response.logged_in_user);
+  }, []);
 
-  const login = async (
-    email: string,
-    password: string
-  ) => {
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const storedToken = AuthService.getToken();
+      await Promise.resolve();
+      if (!active) return;
+      if (!storedToken) {
+        setLoading(false);
+        return;
+      }
+      setToken(storedToken);
+      try {
+        const response = await AuthService.me();
+        if (active) setUser(response.logged_in_user);
+      } catch {
+        AuthService.logout();
+        if (active) {
+          setToken(null);
+          setUser(null);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, []);
 
-    const response =
-      await AuthService.login({
-        email,
-        password,
-      });
-
-    setToken(
-      response.access_token
-    );
-
+  const login = useCallback(async (email: string, password: string) => {
+    const response = await AuthService.login({ email, password });
+    setToken(response.access_token);
     await refreshUser();
+  }, [refreshUser]);
 
-  };
+  const register = useCallback(async (name: string, email: string, password: string) => {
+    await AuthService.register({ name, email, password });
+  }, []);
 
-  // ----------------------------
-  // Register
-  // ----------------------------
-
-  const register = async (
-    name: string,
-    email: string,
-    password: string
-  ) => {
-
-    await AuthService.register({
-      name,
-      email,
-      password,
-    });
-
-  };
-
-  // ----------------------------
-  // Logout
-  // ----------------------------
-
-  const logout = () => {
-
-    AuthService.logout();
-
-    setUser(null);
-
-    setToken(null);
-
-  };
-
-  // ----------------------------
-  // Current User
-  // ----------------------------
-
-  const refreshUser = async () => {
-
-    try {
-
-      const response =
-        await AuthService.me();
-
-      setUser(
-        response.logged_in_user
-      );
-
-    } catch {
-
-      logout();
-
-    } finally {
-
-      setLoading(false);
-
-    }
-
-  };
-
-  return (
-
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        loading,
-        login,
-        register,
-        logout,
-        refreshUser,
-      }}
-    >
-
-      {children}
-
-    </AuthContext.Provider>
-
-  );
-
+  return <AuthContext.Provider value={{ user, token, loading, login, register, logout, refreshUser }}>{children}</AuthContext.Provider>;
 }

@@ -1,147 +1,34 @@
-"""
-Professional Face Detector
+"""Use the locally installed InsightFace detector and landmarks on CPU."""
 
-Uses InsightFace to detect faces and returns
-raw InsightFace Face objects.
-
-Every downstream analyzer (landmarks, quality,
-geometry, etc.) works directly on these objects.
-"""
-
+from functools import cached_property
 from pathlib import Path
 
 import cv2
+import numpy as np
 
-from insightface.app import FaceAnalysis
-
-from backend.ai.config import (
-    FACE_DETECTION_SIZE,
-)
+from backend.ai.config import FACE_DETECTION_SIZE
 
 
 class FaceDetector:
+    @cached_property
+    def app(self):
+        from insightface.app import FaceAnalysis
 
-    def __init__(self):
+        directory = Path.home() / ".insightface/models/buffalo_l"
+        if not (directory / "det_10g.onnx").is_file():
+            raise FileNotFoundError("Local buffalo_l detector unavailable")
+        app = FaceAnalysis(name=str(directory), allowed_modules=["detection", "landmark_2d_106"],
+                           providers=["CPUExecutionProvider"])
+        # InsightFace merges both scales before landmark extraction. The smaller
+        # grid handles frame-filling portraits, the larger one retains small faces.
+        app.prepare(ctx_id=-1, det_size=[(128, 128), FACE_DETECTION_SIZE])
+        return app
 
-        self.app = FaceAnalysis(
-
-            name="buffalo_l",
-
-            providers=[
-                "CPUExecutionProvider",
-            ],
-
-        )
-
-        self.app.prepare(
-
-            ctx_id=0,
-
-            det_size=FACE_DETECTION_SIZE,
-
-        )
-
-    # -------------------------------------------------
-    # Detect Faces
-    # -------------------------------------------------
-
-    def detect(
-
-        self,
-
-        image_path: str | Path,
-
-    ):
-
-        image_path = Path(image_path)
-
-        image = cv2.imread(
-
-            str(image_path)
-
-        )
-
+    def detect(self, source):
+        image = source if isinstance(source, np.ndarray) else cv2.imread(str(source))
         if image is None:
-
-            raise FileNotFoundError(
-
-                f"Cannot read image: {image_path}"
-
-            )
-
-        faces = self.app.get(
-
-            image
-
-        )
-
-        # =====================================================
-        # DEBUG OUTPUT
-        # =====================================================
-
-        print("\n" + "=" * 70)
-        print("FACE DETECTOR")
-        print("=" * 70)
-
-        print(f"Image : {image_path}")
-
-        print(f"Resolution : {image.shape[1]} x {image.shape[0]}")
-
-        print(f"Faces Detected : {len(faces)}")
-
-        if len(faces) == 0:
-
-            print("No faces found.")
-
-        else:
-
-            for i, face in enumerate(faces):
-
-                print("\n" + "-" * 40)
-
-                print(f"Face {i + 1}")
-
-                print("-" * 40)
-
-                print("Bounding Box :")
-
-                print(face.bbox)
-
-                print()
-
-                print("Confidence :")
-
-                print(face.det_score)
-
-                if hasattr(face, "kps"):
-
-                    print()
-
-                    print("5 Landmarks :")
-
-                    print(face.kps)
-
-                if hasattr(face, "landmark_2d_106"):
-
-                    print()
-
-                    print("106 Landmarks Loaded")
-
-                if hasattr(face, "gender"):
-
-                    print()
-
-                    print(f"Gender : {face.gender}")
-
-                if hasattr(face, "age"):
-
-                    print(f"Age : {face.age}")
-
-        print("=" * 70 + "\n")
-
-        # =====================================================
-
-        return faces
+            raise ValueError("Cannot decode image for face analysis")
+        return self.app.get(image)
 
 
 face_detector = FaceDetector()

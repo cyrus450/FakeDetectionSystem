@@ -16,30 +16,13 @@ class HistoryService {
 
     }
 
-    try {
+    const response = await api.get<HistoryItem[]>(API_ENDPOINTS.HISTORY);
 
-      const response =
-        await api.get<HistoryItem[]>(
-          API_ENDPOINTS.HISTORY
-        );
-
-      return response.data;
-
-    }
-
-    catch (error) {
-
-      console.error(
-        "Failed to fetch history:",
-        error
-      );
-
-      return [];
-
-    }
+    return response.data;
 
   }
 
 }
 
-export default new HistoryService();
+const historyService = new HistoryService();
+export default historyService;

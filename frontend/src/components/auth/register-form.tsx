@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { useAuth } from "@/hooks/use-auth";
+import { getApiErrorMessage } from "@/lib/api";
 
 export default function RegisterForm() {
 
@@ -49,14 +50,9 @@ export default function RegisterForm() {
 
       router.push("/login");
 
-    } catch (err: any) {
+    } catch (err: unknown) {
 
-      console.error(err);
-
-      setError(
-        err.response?.data?.detail ||
-        "Registration failed."
-      );
+      setError(getApiErrorMessage(err));
 
     } finally {
 

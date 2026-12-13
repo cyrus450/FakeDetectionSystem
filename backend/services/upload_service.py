@@ -8,7 +8,8 @@ def create_upload_record(
     user_id: int,
     filename: str,
     file_type: str,
-    file_path: str
+    file_path: str,
+    *, commit: bool = True,
 ) -> Upload:
 
     upload = Upload(
@@ -20,8 +21,10 @@ def create_upload_record(
 
     db.add(upload)
 
-    db.commit()
-
-    db.refresh(upload)
+    if commit:
+        db.commit()
+        db.refresh(upload)
+    else:
+        db.flush()
 
     return upload

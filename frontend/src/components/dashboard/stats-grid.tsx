@@ -12,12 +12,13 @@ import {
 } from "lucide-react";
 
 import StatCard from "./stat-card";
+import type { DashboardDetection } from "@/types/dashboard";
 
 interface LatestDetection {
   filename: string;
   file_type: string;
   prediction: string;
-  confidence: number;
+  confidence: number | null;
   model_name: string;
   created_at: string;
 }
@@ -38,7 +39,7 @@ interface DashboardStats {
 
   latest_detection?: LatestDetection | null;
 
-  recent_detections?: any[];
+  recent_detections?: DashboardDetection[];
 }
 
 interface Props {

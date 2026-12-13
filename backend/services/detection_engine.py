@@ -84,7 +84,7 @@ class DetectionEngine:
 
                 prediction = result["decision"]["prediction"]
 
-                confidence = result["ai_detector"]["confidence"]
+                confidence = result["decision"]["confidence"]
 
             # Audio / Video / Text
             else:

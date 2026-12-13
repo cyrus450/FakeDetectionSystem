@@ -1,100 +1,37 @@
 "use client";
 
-import {
-  Bell,
-  Moon,
-  Search,
-  UserCircle2,
-} from "lucide-react";
+import { FormEvent, useState } from "react";
+import { Menu, Search, UserCircle2, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 
-export default function Navbar() {
+import { useAuth } from "@/hooks/use-auth";
+
+const titles: Record<string, string> = { "/upload/image": "Image workspace", "/upload/text": "Text workspace", "/history/text/": "Saved report", "/history/image/": "Saved report", "/dashboard": "Dashboard", "/upload": "Upload", "/history": "History", "/models": "Models" };
+
+export default function Navbar({ onOpenMenu }: { onOpenMenu: () => void }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { user } = useAuth();
+  const [query, setQuery] = useState("");
+  const title = Object.entries(titles).find(([path]) => pathname.startsWith(path))?.[1] ?? "AI Authenticity";
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    router.push(query.trim() ? `/history?q=${encodeURIComponent(query.trim())}` : "/history");
+  }
+
   return (
-    <header className="sticky top-0 z-40 h-20 border-b border-white/10 bg-[#050816]/95 backdrop-blur-xl">
-
-      <div className="flex h-full items-center justify-between gap-6 px-8">
-
-        {/* Left */}
-
-        <div className="min-w-[220px]">
-
-          <h1 className="text-3xl font-bold text-white">
-            Dashboard
-          </h1>
-
-          <p className="mt-1 text-sm text-zinc-400">
-            Welcome back,
-            <span className="ml-1 font-semibold text-violet-400">
-              Mukund Kumar
-            </span>
-            👋
-          </p>
-
-        </div>
-
-        {/* Center */}
-
-        <div className="flex flex-1 justify-center">
-
-          <div className="relative w-full max-w-xl">
-
-            <Search
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
-              size={20}
-            />
-
-            <input
-              type="text"
-              placeholder="Search..."
-              className="h-14 w-full rounded-2xl border border-white/10 bg-zinc-900 pl-12 pr-4 text-white outline-none transition focus:border-violet-500"
-            />
-
-          </div>
-
-        </div>
-
-        {/* Right */}
-
-        <div className="flex items-center gap-4">
-
-          <button className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-900 transition hover:bg-zinc-800">
-
-            <Bell className="text-white" />
-
-            <span className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-violet-500" />
-
-          </button>
-
-          <button className="flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-900 transition hover:bg-zinc-800">
-
-            <Moon className="text-white" />
-
-          </button>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-zinc-900 px-4 py-3">
-
-            <UserCircle2
-              size={42}
-              className="text-blue-500"
-            />
-
-            <div className="hidden lg:block">
-
-              <h3 className="text-sm font-semibold text-white">
-                Mukund Kumar
-              </h3>
-
-              <p className="text-xs text-zinc-500">
-                Administrator
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050816]/95 backdrop-blur-xl">
+      <div className="flex min-h-16 items-center gap-3 px-4 py-3 sm:px-6 lg:h-20 lg:px-8">
+        <button aria-label="Open navigation" onClick={onOpenMenu} className="rounded-xl p-2 text-zinc-300 hover:bg-zinc-900 lg:hidden"><Menu /></button>
+        <div className="min-w-0"><h1 className="truncate text-xl font-bold text-white sm:text-2xl">{title}</h1><p className="hidden text-sm text-zinc-400 sm:block">Welcome back, {user?.name ?? user?.email}</p></div>
+        <form onSubmit={submit} className="relative ml-auto hidden max-w-xl flex-1 md:block">
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
+          <input aria-label="Search detection history" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search history…" className="h-11 w-full rounded-xl border border-white/10 bg-zinc-900 pl-10 pr-10 text-white outline-none focus:border-violet-500" />
+          {query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400"><X size={16} /></button>}
+        </form>
+        <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900 px-2 py-1.5 sm:px-3"><UserCircle2 className="text-blue-400" size={28} /><span className="hidden max-w-36 truncate text-sm text-zinc-200 sm:block">{user?.name ?? user?.email}</span></div>
       </div>
-
     </header>
   );
 }

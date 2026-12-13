@@ -1,7 +1,5 @@
 """
-Weights used by the Decision Engine.
-
-All values must sum to 1.0
+Historical experimental weights. The image API uses decision.scorer exclusively.
 """
 
 AI_WEIGHT = 0.45

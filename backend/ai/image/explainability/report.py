@@ -20,6 +20,8 @@ class ReportFormatter:
 
                 report["explanation"]["confidence"],
 
+            "confidence_percent": report["explanation"]["confidence_percent"],
+
             "summary":
 
                 report["explanation"]["summary"],

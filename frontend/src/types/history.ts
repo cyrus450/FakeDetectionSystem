@@ -1,6 +1,8 @@
 export interface HistoryItem {
 
   detection_id: number;
+  report_available?: boolean;
+  image_label?: string | null;
 
   upload_id: number;
 
@@ -12,7 +14,7 @@ export interface HistoryItem {
 
   prediction: string;
 
-  confidence: number;
+  confidence: number | null;
 
   model_name: string;
 

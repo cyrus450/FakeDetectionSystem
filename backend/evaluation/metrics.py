@@ -22,6 +22,8 @@ class BinaryEvaluation:
     roc_auc: float | None
     confusion_matrix: tuple[tuple[int, int], tuple[int, int]]
     false_positive_rate: float | None
+    specificity: float | None
+    balanced_accuracy: float | None
     false_negative_rate: float | None
     positive_label: str
     negative_label: str
@@ -72,6 +74,8 @@ def evaluate_binary_classification(
         f1=float(f1),
         roc_auc=roc_auc,
         confusion_matrix=((tn, fp), (fn, tp)),
+        specificity=tn / (tn + fp) if tn + fp else None,
+        balanced_accuracy=(tn / (tn + fp) + tp / (tp + fn)) / 2 if tn + fp and tp + fn else None,
         false_positive_rate=fp / (fp + tn) if fp + tn else None,
         false_negative_rate=fn / (fn + tp) if fn + tp else None,
         positive_label=positive_label,

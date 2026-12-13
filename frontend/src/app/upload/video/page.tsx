@@ -9,7 +9,7 @@ export default function VideoUploadPage() {
       title="Video Detection"
       description="Upload a video file for AI authenticity analysis."
     >
-      <UploadCard />
+      <UploadCard modality="video" />
     </UploadLayout>
   );
 }

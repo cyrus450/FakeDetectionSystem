@@ -40,13 +40,8 @@ export default function DashboardStats() {
     (item) => item.prediction === "fake"
   ).length;
 
-  const averageConfidence =
-    totalUploads === 0
-      ? 0
-      : history.reduce(
-          (sum, item) => sum + item.confidence,
-          0
-        ) / totalUploads;
+  const scores = history.flatMap(item=>item.confidence==null?[]:[item.confidence]);
+  const averageConfidence = scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0;
 
   const stats = [
     {

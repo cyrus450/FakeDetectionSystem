@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function DashboardHero() {
   return (
     <section className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-950 to-black p-12">
@@ -30,15 +32,13 @@ export default function DashboardHero() {
         </p>
 
         {/* Buttons */}
-        <div className="mt-10 flex gap-4">
+        <div className="mt-10 flex flex-wrap gap-4">
 
-          <button className="rounded-xl bg-blue-600 px-7 py-3 font-semibold text-white transition-all duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/30">
+          <Link href="/upload" className="rounded-xl bg-blue-600 px-7 py-3 font-semibold text-white transition-all duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/30">
             Start Detection
-          </button>
+          </Link>
 
-          <button className="rounded-xl border border-zinc-700 px-7 py-3 font-medium text-white transition-all duration-300 hover:border-zinc-500 hover:bg-zinc-800">
-            Learn More
-          </button>
+          <Link href="/history" className="rounded-xl border border-zinc-700 px-7 py-3 font-medium text-white transition-all duration-300 hover:border-zinc-500 hover:bg-zinc-800">View History</Link>
 
         </div>
 

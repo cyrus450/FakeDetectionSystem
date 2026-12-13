@@ -1,4 +1,5 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -15,9 +16,16 @@ node_modules/
 
 *.log
 
-models/
+/models/
+backend/models/**/*
+!backend/models/**/
+!backend/models/**/*.py
+backend/models/**/__pycache__/
 datasets/
-backend/weights/
+backend/weights/*
+!backend/weights/text/
+backend/weights/text/*
+!backend/weights/text/signals.npz
 
 checkpoints/
 
@@ -31,3 +39,37 @@ build/
 
 frontend/app 18-13-31-537/
 
+
+*.safetensors
+*.onnx
+*.pkl
+*.joblib
+
+# Local application state and generated exports
+.env.*
+!.env.example
+/.local/
+/tmp/
+/output/
+/cache/
+.ruff_cache/
+*.sqlite
+*.sqlite3
+*.dump
+*.pdf
+/uploads/
+/backend/uploads/
+*.key
+*.p12
+/image-analysis-*.json
+/text-analysis-*.json
+*.sql
+/reset_existing_password.py
+
+# Small fitted coefficients required by the image pipeline
+!backend/weights/image/
+backend/weights/image/*
+!backend/weights/image/specialists/
+backend/weights/image/specialists/*
+!backend/weights/image/specialists/generation.json
+!backend/weights/image/specialists/portrait.json

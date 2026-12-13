@@ -4,7 +4,7 @@
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ??
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8000";
 
 // --------------------------------------------------
 // API Endpoints
@@ -46,19 +46,19 @@ export const API_ENDPOINTS = {
   // Dashboard
   // --------------------------------------------
 
-  DASHBOARD: "/dashboard",
+  DASHBOARD: "/dashboard/",
 
   // --------------------------------------------
   // History
   // --------------------------------------------
 
-  HISTORY: "/history",
+  HISTORY: "/history/",
 
   // --------------------------------------------
   // Models
   // --------------------------------------------
 
-  MODELS: "/models",
+  MODELS: "/models/",
 
   // --------------------------------------------
   // Health

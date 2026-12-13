@@ -1,0 +1,2916 @@
+{
+  "policy": {
+    "keys": [
+      "swin"
+    ],
+    "model": {
+      "weights": [
+        0.5403478965497951
+      ],
+      "bias": -0.3477166314747786
+    },
+    "brier": 0.011989678576310768,
+    "residual": {
+      "weights": [
+        0.9573084934917753,
+        -3.7980577954240426,
+        -1.0092579472447654,
+        -1.5416814937923655,
+        -6.4802503105462765,
+        0.8080546421555197,
+        0.29188063820876775,
+        0.047149438779221786,
+        0.6809521629022582,
+        0.5632775455315743,
+        -0.3167875824566917,
+        -0.6832051553966625,
+        0.38317958944646185,
+        0.21334355664709637,
+        0.08442890606444899,
+        0.057075705505415214,
+        0.0038728106219686896,
+        0.01993521522272621,
+        0.6921171268031243,
+        -2.900470921098662,
+        -0.006606019824631628,
+        -0.09128894386364042
+      ],
+      "bias": -2.5729902603933232
+    },
+    "threshold": 0.75,
+    "development": [
+      87,
+      108,
+      149
+    ],
+    "candidates": [
+      {
+        "keys": [
+          "swin"
+        ],
+        "brier": 0.011989678576310768
+      },
+      {
+        "keys": [
+          "swin",
+          "guard",
+          "tile_mean"
+        ],
+        "brier": 0.015103454104423377
+      },
+      {
+        "keys": [
+          "swin",
+          "guard",
+          "tile_mean",
+          "forensic",
+          "reference",
+          "generation"
+        ],
+        "brier": 0.016418590623539425
+      }
+    ],
+    "id": "b72e83c0d905"
+  },
+  "benchmarks": [
+    {
+      "name": "OpenFake",
+      "n": 296,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 0.9966216216216216,
+        "precision": 0.9934640522875817,
+        "recall": 1.0,
+        "specificity": 0.9930555555555556,
+        "f1": 0.9967213114754099,
+        "confusion_matrix": [
+          [
+            143,
+            1
+          ],
+          [
+            0,
+            152
+          ]
+        ],
+        "brier": 0.007872448640507792,
+        "roc_auc": 1.0
+      },
+      "routed": 0.9966216216216216,
+      "correct": 244,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 52,
+      "coverage": 0.8243243243243243,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            139,
+            0
+          ],
+          [
+            0,
+            105
+          ]
+        ],
+        "brier": 0.004510339695360003,
+        "roc_auc": 1.0
+      },
+      "reference": 0.6148648648648649,
+      "candidates": {
+        "swin": {
+          "accuracy": 0.9966216216216216,
+          "precision": 0.9934640522875817,
+          "recall": 1.0,
+          "specificity": 0.9930555555555556,
+          "f1": 0.9967213114754099,
+          "confusion_matrix": [
+            [
+              143,
+              1
+            ],
+            [
+              0,
+              152
+            ]
+          ],
+          "brier": 0.0018342048972429818,
+          "roc_auc": 1.0
+        },
+        "guard": {
+          "accuracy": 0.75,
+          "precision": 0.9148936170212766,
+          "recall": 0.5657894736842105,
+          "specificity": 0.9444444444444444,
+          "f1": 0.6991869918699187,
+          "confusion_matrix": [
+            [
+              136,
+              8
+            ],
+            [
+              66,
+              86
+            ]
+          ],
+          "brier": 0.2171146906856001,
+          "roc_auc": 0.8206779970760234
+        },
+        "generation": {
+          "accuracy": 0.4358108108108108,
+          "precision": 0.3170731707317073,
+          "recall": 0.08552631578947369,
+          "specificity": 0.8055555555555556,
+          "f1": 0.13471502590673576,
+          "confusion_matrix": [
+            [
+              116,
+              28
+            ],
+            [
+              139,
+              13
+            ]
+          ],
+          "brier": 0.44420570548529154,
+          "roc_auc": 0.20381030701754385
+        },
+        "tile_mean": {
+          "accuracy": 0.543918918918919,
+          "precision": 0.5440414507772021,
+          "recall": 0.6907894736842105,
+          "specificity": 0.3888888888888889,
+          "f1": 0.6086956521739131,
+          "confusion_matrix": [
+            [
+              56,
+              88
+            ],
+            [
+              47,
+              105
+            ]
+          ],
+          "brier": 0.3440952522458631,
+          "roc_auc": 0.5399762426900585
+        }
+      }
+    },
+    {
+      "name": "GenImage",
+      "n": 288,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 0.7291666666666666,
+        "precision": 0.9583333333333334,
+        "recall": 0.4791666666666667,
+        "specificity": 0.9791666666666666,
+        "f1": 0.6388888888888888,
+        "confusion_matrix": [
+          [
+            141,
+            3
+          ],
+          [
+            75,
+            69
+          ]
+        ],
+        "brier": 0.23321182964559137,
+        "roc_auc": 0.7618152006172838
+      },
+      "routed": 0.7291666666666666,
+      "correct": 169,
+      "false_flags": 1,
+      "misses": 58,
+      "reviews": 60,
+      "coverage": 0.7916666666666666,
+      "decided": {
+        "accuracy": 0.7412280701754386,
+        "precision": 0.9767441860465116,
+        "recall": 0.42,
+        "specificity": 0.9921875,
+        "f1": 0.5874125874125874,
+        "confusion_matrix": [
+          [
+            127,
+            1
+          ],
+          [
+            58,
+            42
+          ]
+        ],
+        "brier": 0.2255754014033605,
+        "roc_auc": 0.7335156249999999
+      },
+      "reference": 0.4270833333333333,
+      "candidates": {
+        "swin": {
+          "accuracy": 0.7152777777777778,
+          "precision": 0.9558823529411765,
+          "recall": 0.4513888888888889,
+          "specificity": 0.9791666666666666,
+          "f1": 0.6132075471698113,
+          "confusion_matrix": [
+            [
+              141,
+              3
+            ],
+            [
+              79,
+              65
+            ]
+          ],
+          "brier": 0.2577753737524593,
+          "roc_auc": 0.7580054012345679
+        },
+        "guard": {
+          "accuracy": 0.7638888888888888,
+          "precision": 0.9318181818181818,
+          "recall": 0.5694444444444444,
+          "specificity": 0.9583333333333334,
+          "f1": 0.7068965517241379,
+          "confusion_matrix": [
+            [
+              138,
+              6
+            ],
+            [
+              62,
+              82
+            ]
+          ],
+          "brier": 0.18295838084446778,
+          "roc_auc": 0.908275462962963
+        },
+        "generation": {
+          "accuracy": 0.6805555555555556,
+          "precision": 0.76,
+          "recall": 0.5277777777777778,
+          "specificity": 0.8333333333333334,
+          "f1": 0.6229508196721312,
+          "confusion_matrix": [
+            [
+              120,
+              24
+            ],
+            [
+              68,
+              76
+            ]
+          ],
+          "brier": 0.21307585385103295,
+          "roc_auc": 0.763888888888889
+        },
+        "tile_mean": {
+          "accuracy": 0.6631944444444444,
+          "precision": 0.6715328467153284,
+          "recall": 0.6388888888888888,
+          "specificity": 0.6875,
+          "f1": 0.6548042704626335,
+          "confusion_matrix": [
+            [
+              99,
+              45
+            ],
+            [
+              52,
+              92
+            ]
+          ],
+          "brier": 0.24198208070758812,
+          "roc_auc": 0.755979938271605
+        }
+      }
+    },
+    {
+      "name": "SegDeep",
+      "n": 144,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 0.8888888888888888,
+        "precision": 0.9444444444444444,
+        "recall": 0.8854166666666666,
+        "specificity": 0.8958333333333334,
+        "f1": 0.9139784946236559,
+        "confusion_matrix": [
+          [
+            43,
+            5
+          ],
+          [
+            11,
+            85
+          ]
+        ],
+        "brier": 0.09339611343531508,
+        "roc_auc": 0.9635416666666666
+      },
+      "routed": 0.8888888888888888,
+      "correct": 67,
+      "false_flags": 0,
+      "misses": 1,
+      "reviews": 76,
+      "coverage": 0.4722222222222222,
+      "decided": {
+        "accuracy": 0.9852941176470589,
+        "precision": 1.0,
+        "recall": 0.9811320754716981,
+        "specificity": 1.0,
+        "f1": 0.9904761904761905,
+        "confusion_matrix": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            52
+          ]
+        ],
+        "brier": 0.03156782182223584,
+        "roc_auc": 0.9861635220125786
+      },
+      "reference": 0.375,
+      "candidates": {
+        "swin": {
+          "accuracy": 0.6319444444444444,
+          "precision": 1.0,
+          "recall": 0.4479166666666667,
+          "specificity": 1.0,
+          "f1": 0.6187050359712231,
+          "confusion_matrix": [
+            [
+              48,
+              0
+            ],
+            [
+              53,
+              43
+            ]
+          ],
+          "brier": 0.30337188729479575,
+          "roc_auc": 0.9290364583333334
+        },
+        "guard": {
+          "accuracy": 0.5902777777777778,
+          "precision": 0.6528925619834711,
+          "recall": 0.8229166666666666,
+          "specificity": 0.125,
+          "f1": 0.728110599078341,
+          "confusion_matrix": [
+            [
+              6,
+              42
+            ],
+            [
+              17,
+              79
+            ]
+          ],
+          "brier": 0.29179836019712135,
+          "roc_auc": 0.5414496527777778
+        },
+        "generation": {
+          "accuracy": 0.3402777777777778,
+          "precision": 0.6666666666666666,
+          "recall": 0.020833333333333332,
+          "specificity": 0.9791666666666666,
+          "f1": 0.04040404040404041,
+          "confusion_matrix": [
+            [
+              47,
+              1
+            ],
+            [
+              94,
+              2
+            ]
+          ],
+          "brier": 0.43762253790613215,
+          "roc_auc": 0.4830729166666667
+        },
+        "tile_mean": {
+          "accuracy": 0.6666666666666666,
+          "precision": 0.7307692307692307,
+          "recall": 0.7916666666666666,
+          "specificity": 0.4166666666666667,
+          "f1": 0.76,
+          "confusion_matrix": [
+            [
+              20,
+              28
+            ],
+            [
+              20,
+              76
+            ]
+          ],
+          "brier": 0.21083834879283256,
+          "roc_auc": 0.6733940972222223
+        }
+      }
+    },
+    {
+      "name": "OpenFake",
+      "n": 296,
+      "variant": "JPEG 80",
+      "metrics": {
+        "accuracy": 0.956081081081081,
+        "precision": 0.9929078014184397,
+        "recall": 0.9210526315789473,
+        "specificity": 0.9930555555555556,
+        "f1": 0.9556313993174061,
+        "confusion_matrix": [
+          [
+            143,
+            1
+          ],
+          [
+            12,
+            140
+          ]
+        ],
+        "brier": 0.029301338733654498,
+        "roc_auc": 0.9978527046783625
+      },
+      "routed": 0.956081081081081,
+      "correct": 241,
+      "false_flags": 0,
+      "misses": 3,
+      "reviews": 52,
+      "coverage": 0.8243243243243243,
+      "decided": {
+        "accuracy": 0.9877049180327869,
+        "precision": 1.0,
+        "recall": 0.9724770642201835,
+        "specificity": 1.0,
+        "f1": 0.986046511627907,
+        "confusion_matrix": [
+          [
+            135,
+            0
+          ],
+          [
+            3,
+            106
+          ]
+        ],
+        "brier": 0.014146098933739283,
+        "roc_auc": 0.9985728848114169
+      },
+      "reference": 0.6418918918918919,
+      "candidates": {
+        "swin": {
+          "accuracy": 0.9695945945945946,
+          "precision": 1.0,
+          "recall": 0.9407894736842105,
+          "specificity": 1.0,
+          "f1": 0.9694915254237289,
+          "confusion_matrix": [
+            [
+              144,
+              0
+            ],
+            [
+              9,
+              143
+            ]
+          ],
+          "brier": 0.0198592732388766,
+          "roc_auc": 0.998812134502924
+        },
+        "guard": {
+          "accuracy": 0.7331081081081081,
+          "precision": 0.7967479674796748,
+          "recall": 0.6447368421052632,
+          "specificity": 0.8263888888888888,
+          "f1": 0.7127272727272728,
+          "confusion_matrix": [
+            [
+              119,
+              25
+            ],
+            [
+              54,
+              98
+            ]
+          ],
+          "brier": 0.21935083852253942,
+          "roc_auc": 0.7836714181286549
+        },
+        "generation": {
+          "accuracy": 0.42905405405405406,
+          "precision": 0.3023255813953488,
+          "recall": 0.08552631578947369,
+          "specificity": 0.7916666666666666,
+          "f1": 0.13333333333333333,
+          "confusion_matrix": [
+            [
+              114,
+              30
+            ],
+            [
+              139,
+              13
+            ]
+          ],
+          "brier": 0.4368317763129847,
+          "roc_auc": 0.2224049707602339
+        },
+        "tile_mean": {
+          "accuracy": 0.5304054054054054,
+          "precision": 0.5278969957081545,
+          "recall": 0.8092105263157895,
+          "specificity": 0.2361111111111111,
+          "f1": 0.638961038961039,
+          "confusion_matrix": [
+            [
+              34,
+              110
+            ],
+            [
+              29,
+              123
+            ]
+          ],
+          "brier": 0.3183203546888899,
+          "roc_auc": 0.6383406432748537
+        }
+      }
+    }
+  ],
+  "source": {
+    "source": {
+      "matched": {
+        "n": 67,
+        "abstain": 62,
+        "correct": 5
+      },
+      "unmapped": {
+        "n": 14,
+        "abstain": 14
+      }
+    },
+    "test": {
+      "unmapped": {
+        "n": 152,
+        "abstain": 151,
+        "named_unmapped": 1
+      }
+    }
+  },
+  "by_source": {
+    "docci": {
+      "name": "docci",
+      "n": 40,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 0.975,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.975,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            39,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "brier": 0.02598929933813569,
+        "roc_auc": null
+      },
+      "routed": 0.975,
+      "correct": 38,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 2,
+      "coverage": 0.95,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            38,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "brier": 0.00871329052757529,
+        "roc_auc": null
+      },
+      "reference": 0.4,
+      "candidates": {
+        "swin": {
+          "accuracy": 0.975,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.975,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              39,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.01194673048992392,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.95,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.95,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              38,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.031231721215889314,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.775,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.775,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              31,
+              9
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.14990049883522688,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.325,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.325,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              13,
+              27
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.5037515014250771,
+          "roc_auc": null
+        }
+      }
+    },
+    "ernie-image": {
+      "name": "ernie-image",
+      "n": 1,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 1,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "reference": 0.0,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 8.722631505975187e-08,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 9.162145921948195e-07,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.9010929571378684,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 7.994316335826064e-07,
+          "roc_auc": null
+        }
+      }
+    },
+    "ernie-image-turbo": {
+      "name": "ernie-image-turbo",
+      "n": 3,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 3,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "reference": 0.3333333333333333,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "brier": 9.172200302979643e-08,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "brier": 2.03086833986769e-06,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "brier": 0.617715781643918,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "brier": 1.514533200508839e-05,
+          "roc_auc": null
+        }
+      }
+    },
+    "flux.2-klein-9b": {
+      "name": "flux.2-klein-9b",
+      "n": 31,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ],
+        "brier": 0.003951655892984526,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 9,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 22,
+      "coverage": 0.2903225806451613,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "brier": 0.005116921187284104,
+        "roc_auc": null
+      },
+      "reference": 0.6451612903225806,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              31
+            ]
+          ],
+          "brier": 2.151245697455986e-05,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.12903225806451613,
+          "precision": 1.0,
+          "recall": 0.12903225806451613,
+          "specificity": 0.0,
+          "f1": 0.22857142857142856,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              27,
+              4
+            ]
+          ],
+          "brier": 0.7754619787759343,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.03225806451612903,
+          "precision": 1.0,
+          "recall": 0.03225806451612903,
+          "specificity": 0.0,
+          "f1": 0.0625,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              1
+            ]
+          ],
+          "brier": 0.7997390543563971,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.41935483870967744,
+          "precision": 1.0,
+          "recall": 0.41935483870967744,
+          "specificity": 0.0,
+          "f1": 0.5909090909090909,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              18,
+              13
+            ]
+          ],
+          "brier": 0.4046668002631014,
+          "roc_auc": null
+        }
+      }
+    },
+    "gpt-image-1.5": {
+      "name": "gpt-image-1.5",
+      "n": 20,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "brier": 0.004087276485300782,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 11,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 9,
+      "coverage": 0.55,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "brier": 0.003547831174068979,
+        "roc_auc": null
+      },
+      "reference": 0.5,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              20
+            ]
+          ],
+          "brier": 0.0006783336995217937,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.35,
+          "precision": 1.0,
+          "recall": 0.35,
+          "specificity": 0.0,
+          "f1": 0.5185185185185185,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              13,
+              7
+            ]
+          ],
+          "brier": 0.595705112307827,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.05,
+          "precision": 1.0,
+          "recall": 0.05,
+          "specificity": 0.0,
+          "f1": 0.09523809523809523,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              19,
+              1
+            ]
+          ],
+          "brier": 0.6682312240188737,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.4,
+          "precision": 1.0,
+          "recall": 0.4,
+          "specificity": 0.0,
+          "f1": 0.5714285714285714,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          "brier": 0.5272201932066091,
+          "roc_auc": null
+        }
+      }
+    },
+    "gpt-image-2": {
+      "name": "gpt-image-2",
+      "n": 2,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "brier": 0.00867312693620193,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 2,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "brier": 0.00867312693620193,
+        "roc_auc": null
+      },
+      "reference": 0.0,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "brier": 8.675496031074204e-05,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.5,
+          "precision": 1.0,
+          "recall": 0.5,
+          "specificity": 0.0,
+          "f1": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "brier": 0.3372545272351567,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "brier": 0.8965804648792324,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.5,
+          "precision": 1.0,
+          "recall": 0.5,
+          "specificity": 0.0,
+          "f1": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "brier": 0.3799651538526098,
+          "roc_auc": null
+        }
+      }
+    },
+    "ideogram-2.0": {
+      "name": "ideogram-2.0",
+      "n": 1,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.011284378908017369,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 1,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.011284378908017369,
+        "roc_auc": null
+      },
+      "reference": 1.0,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 0.00010199208313466102,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 0.20840699216115866,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.8360824420579711,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 0.08160154118513874,
+          "roc_auc": null
+        }
+      }
+    },
+    "illustrious": {
+      "name": "illustrious",
+      "n": 17,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        "brier": 0.0029174915259165732,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 17,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            17
+          ]
+        ],
+        "brier": 0.0029174915259165732,
+        "roc_auc": null
+      },
+      "reference": 0.4117647058823529,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              17
+            ]
+          ],
+          "brier": 1.8299221350763913e-06,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              17
+            ]
+          ],
+          "brier": 0.06420730783116907,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.11764705882352941,
+          "precision": 1.0,
+          "recall": 0.11764705882352941,
+          "specificity": 0.0,
+          "f1": 0.21052631578947367,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              15,
+              2
+            ]
+          ],
+          "brier": 0.6262697099192998,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              17
+            ]
+          ],
+          "brier": 0.03855929864028279,
+          "roc_auc": null
+        }
+      }
+    },
+    "imagenet": {
+      "name": "imagenet",
+      "n": 104,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            104,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "brier": 0.0012757943417165858,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 101,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 3,
+      "coverage": 0.9711538461538461,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            101,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "brier": 0.0012313883347766705,
+        "roc_auc": null
+      },
+      "reference": 0.7980769230769231,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              104,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 5.6637800695303754e-05,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.9423076923076923,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.9423076923076923,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              98,
+              6
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.05304344035445562,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.8173076923076923,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.8173076923076923,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              85,
+              19
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.1720132086958556,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.41346153846153844,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.41346153846153844,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              43,
+              61
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "brier": 0.42624115405729046,
+          "roc_auc": null
+        }
+      }
+    },
+    "midjourney-7": {
+      "name": "midjourney-7",
+      "n": 9,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "brier": 0.009753382651825454,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 5,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 4,
+      "coverage": 0.5555555555555556,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "brier": 0.0048604659430504,
+        "roc_auc": null
+      },
+      "reference": 0.7777777777777778,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "brier": 0.00035526613373369916,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.5555555555555556,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "specificity": 0.0,
+          "f1": 0.7142857142857143,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "brier": 0.43863478586937915,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.2222222222222222,
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "specificity": 0.0,
+          "f1": 0.36363636363636365,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "brier": 0.6845006058376668,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.5555555555555556,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "specificity": 0.0,
+          "f1": 0.7142857142857143,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "brier": 0.3558994453067739,
+          "roc_auc": null
+        }
+      }
+    },
+    "nano-banana-pro": {
+      "name": "nano-banana-pro",
+      "n": 1,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 1,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "reference": 1.0,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 1.6597292429310073e-07,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 0.038157264464771856,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.8526540485654565,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 0.04721624103759504,
+          "roc_auc": null
+        }
+      }
+    },
+    "recraft-v2": {
+      "name": "recraft-v2",
+      "n": 2,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 2,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "reference": 0.5,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "brier": 1.5134162314467403e-06,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "brier": 0.0056539572526936865,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "brier": 0.7384035399139917,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.5,
+          "precision": 1.0,
+          "recall": 0.5,
+          "specificity": 0.0,
+          "f1": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "brier": 0.432719176167104,
+          "roc_auc": null
+        }
+      }
+    },
+    "recraft-v3": {
+      "name": "recraft-v3",
+      "n": 3,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "brier": 0.019492932574971526,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 2,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 1,
+      "coverage": 0.6666666666666666,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "brier": 0.027864813253886307,
+        "roc_auc": null
+      },
+      "reference": 0.6666666666666666,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "brier": 0.0007194114561469197,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "specificity": 0.0,
+          "f1": 0.8,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "brier": 0.3866291500685953,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.3333333333333333,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "specificity": 0.0,
+          "f1": 0.5,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "brier": 0.6531469962699605,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "brier": 0.5613086272272003,
+          "roc_auc": null
+        }
+      }
+    },
+    "seedream-v5.0": {
+      "name": "seedream-v5.0",
+      "n": 1,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 0,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 1,
+      "coverage": 0.0,
+      "decided": {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "brier": null,
+        "roc_auc": null
+      },
+      "reference": 0.0,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 2.431283974146936e-08,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.9682153318147982,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.5649526694172515,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.7216976156111575,
+          "roc_auc": null
+        }
+      }
+    },
+    "sora-2": {
+      "name": "sora-2",
+      "n": 1,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 1,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "reference": 0.0,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 2.066877868855954e-08,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 1.6038712047361514e-07,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "brier": 0.5911529032534819,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "brier": 1.2061892742486098e-05,
+          "roc_auc": null
+        }
+      }
+    },
+    "veo-3": {
+      "name": "veo-3",
+      "n": 8,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "brier": 0.023134894446059238,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 4,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 4,
+      "coverage": 0.5,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "brier": 0.0027491712171419627,
+        "roc_auc": null
+      },
+      "reference": 0.5,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "brier": 0.0017343590771905504,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.5,
+          "precision": 1.0,
+          "recall": 0.5,
+          "specificity": 0.0,
+          "f1": 0.6666666666666666,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "brier": 0.44552150469015983,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.125,
+          "precision": 1.0,
+          "recall": 0.125,
+          "specificity": 0.0,
+          "f1": 0.2222222222222222,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "brier": 0.6159869996094656,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "brier": 0.07133591521452184,
+          "roc_auc": null
+        }
+      }
+    },
+    "wan-video-2.5": {
+      "name": "wan-video-2.5",
+      "n": 5,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "brier": 0.012071580833988987,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 5,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 0,
+      "coverage": 1.0,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "brier": 0.012071580833988987,
+        "roc_auc": null
+      },
+      "reference": 0.4,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "brier": 0.00043614153440358906,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.6,
+          "precision": 1.0,
+          "recall": 0.6,
+          "specificity": 0.0,
+          "f1": 0.75,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "brier": 0.20781852225812886,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.2,
+          "precision": 1.0,
+          "recall": 0.2,
+          "specificity": 0.0,
+          "f1": 0.3333333333333333,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "brier": 0.5768185631582027,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "brier": 0.0014863140133417442,
+          "roc_auc": null
+        }
+      }
+    },
+    "z-image-turbo": {
+      "name": "z-image-turbo",
+      "n": 47,
+      "variant": "Original",
+      "metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            47
+          ]
+        ],
+        "brier": 0.00976758551346329,
+        "roc_auc": null
+      },
+      "routed": 1.0,
+      "correct": 41,
+      "false_flags": 0,
+      "misses": 0,
+      "reviews": 6,
+      "coverage": 0.8723404255319149,
+      "decided": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            41
+          ]
+        ],
+        "brier": 0.00752100698750107,
+        "roc_auc": null
+      },
+      "reference": 0.574468085106383,
+      "candidates": {
+        "swin": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              47
+            ]
+          ],
+          "brier": 0.000493832294405075,
+          "roc_auc": null
+        },
+        "guard": {
+          "accuracy": 0.723404255319149,
+          "precision": 1.0,
+          "recall": 0.723404255319149,
+          "specificity": 0.0,
+          "f1": 0.8395061728395061,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              13,
+              34
+            ]
+          ],
+          "brier": 0.18816478888580865,
+          "roc_auc": null
+        },
+        "generation": {
+          "accuracy": 0.0851063829787234,
+          "precision": 1.0,
+          "recall": 0.0851063829787234,
+          "specificity": 0.0,
+          "f1": 0.1568627450980392,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              43,
+              4
+            ]
+          ],
+          "brier": 0.7233061553797555,
+          "roc_auc": null
+        },
+        "tile_mean": {
+          "accuracy": 0.851063829787234,
+          "precision": 1.0,
+          "recall": 0.851063829787234,
+          "specificity": 0.0,
+          "f1": 0.9195402298850575,
+          "confusion_matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              40
+            ]
+          ],
+          "brier": 0.12100829149408313,
+          "roc_auc": null
+        }
+      }
+    }
+  },
+  "manifest": "2797c49cd14e8e3359fa86e87b3f748dab375debe24445ea61a8247508addcd2"
+}

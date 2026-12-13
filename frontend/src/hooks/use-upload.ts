@@ -4,7 +4,9 @@ import { useState } from "react";
 
 import UploadService, {
   DetectionResponse,
+  UploadModality,
 } from "@/services/upload.service";
+import { getApiErrorMessage } from "@/lib/api";
 
 export function useUpload() {
 
@@ -25,7 +27,8 @@ export function useUpload() {
   // ---------------------------------------
 
   const upload = async (
-    file: File
+    file: File,
+    expectedModality?: UploadModality,
   ): Promise<DetectionResponse | null> => {
 
     try {
@@ -39,9 +42,10 @@ export function useUpload() {
       setResult(null);
 
       const response =
-        await UploadService.upload(
-          file,
-          (value) => {
+      await UploadService.upload(
+        file,
+        expectedModality,
+        (value) => {
 
             setProgress(value);
 
@@ -57,45 +61,12 @@ export function useUpload() {
     }
 
     catch (err: unknown) {
-
-      console.error(err);
-
-      if (
-        typeof err === "object" &&
-        err !== null &&
-        "response" in err
-      ) {
-
-        const axiosError = err as {
-          response?: {
-            data?: {
-              detail?: string;
-            };
-          };
-        };
-
-        setError(
-          axiosError.response?.data?.detail ??
-          "Upload failed."
-        );
-
-      }
-
-      else if (
-        err instanceof Error
-      ) {
-
-        setError(err.message);
-
-      }
-
-      else {
-
-        setError(
-          "Upload failed."
-        );
-
-      }
+      setError(
+        err instanceof Error &&
+          !(typeof err === "object" && err !== null && "response" in err)
+          ? err.message
+          : getApiErrorMessage(err)
+      );
 
       return null;
 
