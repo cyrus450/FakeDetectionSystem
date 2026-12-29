@@ -6,16 +6,6 @@
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   align-items: start;
 }
-.entry {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-}
-.toolbar,
-.modes,
-.modes button,
-.counter,
-.drop,
 .legend,
 .values > div,
 .identity,
@@ -25,165 +15,14 @@
   align-items: center;
   gap: 10px;
 }
-.toolbar,
 .passageTitle,
 .values > div {
   justify-content: space-between;
 }
-.modes {
-  gap: 4px;
-  background: #080f21;
-  border: 1px solid var(--line);
-  padding: 4px;
-  border-radius: 13px;
-}
-.modes button {
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-  padding: 10px 14px;
-  border-radius: 9px;
-}
-.modes button[aria-pressed="true"] {
-  background: #302961;
-  color: #eeeaff;
-  box-shadow: inset 0 0 0 1px #8676ea70;
-}
-.pad,
-.drop {
-  background: #080f21;
-  border-radius: 15px;
-  margin-top: 19px;
-  flex: 1;
-  border: 1px solid #303d5e;
-  display: flex;
-  flex-direction: column;
-}
-.pad:focus-within {
-  border-color: #9585f5;
-  box-shadow: 0 0 0 3px #7968f522;
-}
-.pad textarea {
-  width: 100%;
-  min-height: 232px;
-  flex: 1;
-  resize: vertical;
-  padding: 21px 22px;
-  font:
-    16px/1.8 Georgia,
-    serif;
-  caret-color: var(--aqua);
-  color: #ebf0ff;
-  outline: none;
-}
-.pad textarea::placeholder {
-  color: #8392af;
-}
-.counter {
-  flex-wrap: wrap;
-  padding: 13px 18px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--muted);
-  gap: 6px 16px;
-}
-.counter strong {
-  color: var(--aqua);
-}
-.entry p.hint {
-  font-size: 13px;
-  margin-top: 10px;
-}
-.entry .run {
-  width: 100%;
-  margin-top: 17px;
-  min-height: 48px;
-}
-.drop {
-  border-style: dashed;
-  border-color: #756eb1;
-  min-height: 325px;
-  justify-content: center;
-  color: var(--violet);
-  padding: 20px 12px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.drop[data-active="true"] {
-  background: #1a2741;
-  border-color: var(--aqua);
-}
-.drop button {
-  margin: 8px 0;
-}
-.introduction {
-  align-self: stretch;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% -25%, #40368c89, transparent 62%), #0e162a;
-}
-.introduction h2 {
-  margin-top: 18px;
-}
-.paper {
-  height: 110px;
-  position: relative;
-  background:
-    linear-gradient(90deg, #33386020 1px, transparent 1px),
-    linear-gradient(#33386020 1px, transparent 1px);
-  background-size: 22px 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  isolation: isolate;
-}
-.paper > div,
-.paper:before {
-  border: 1px solid #9c93e6;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #42368a, #1d244f);
-  width: 127px;
-  height: 94px;
-  transform: rotate(6deg);
-  display: grid;
-  padding: 15px;
-  gap: 6px;
-  box-shadow: 0 9px 24px #090d213d;
-}
-.paper:before {
-  content: "";
-  position: absolute;
-  transform: rotate(-10deg);
-  background: #1b2a52;
-  border-color: #5e64b0;
-  z-index: -1;
-}
-.paper span {
-  background: #b7b6ff99;
-  border-radius: 4px;
-  height: 4px;
-}
-.paper span:nth-child(3),
-.paper span:nth-child(4) {
-  background: var(--aqua);
-  box-shadow: 0 0 0 3px #5affdc28;
-}
-.paper svg {
-  position: absolute;
-  top: 56px;
-  left: calc(50% + 39px);
-  background: #10656a;
-  border: 1px solid var(--aqua);
-  color: #d2fff5;
-  box-sizing: content-box;
-  border-radius: 12px;
-  padding: 6px;
-}
 .redact {
   justify-content: flex-end;
   color: var(--muted);
-  margin-top: -14px;
+  padding: 0 4px;
   font-size: 13px;
   cursor: pointer;
   gap: 7px;
@@ -191,7 +30,7 @@
 .redact input {
   width: 16px;
   height: 16px;
-  accent-color: #8065ec;
+  accent-color: #54e8ff;
 }
 .redact svg,
 .redact input {
@@ -199,7 +38,7 @@
 }
 .assessment {
   padding: clamp(20px, 3cqw, 34px);
-  border-radius: 22px;
+  border-radius: 17px;
   border: 1px solid var(--line);
   background: linear-gradient(115deg, #111d36 0%, #101932 48%, #141c3b 100%);
   gap: 4cqw;
@@ -411,12 +250,6 @@ p.groupNote {
   .sticky {
     position: static;
   }
-  .introduction .paper {
-    display: none;
-  }
-  .introduction h2 {
-    margin-top: 0;
-  }
   .assessment aside dl {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -428,25 +261,9 @@ p.groupNote {
   .modelGrid {
     grid-template-columns: 1fr;
   }
-  .modes button {
-    font-size: 13px;
-    padding: 9px 10px;
-    gap: 5px;
-  }
-  .toolbar {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .pad textarea {
-    min-height: 205px;
-    padding: 15px;
-  }
   .redact {
     justify-content: flex-start;
     line-height: 1.4;
-  }
-  .entry .counter {
-    padding: 11px 12px;
   }
   .reader section {
     padding: 12px;
@@ -462,12 +279,6 @@ p.groupNote {
   }
 }
 @container (max-width:365px) {
-  .modes button {
-    padding: 8px;
-  }
-  .modes svg {
-    display: none;
-  }
   .assessment aside {
     padding: 11px;
   }

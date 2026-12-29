@@ -1,279 +1,150 @@
-"use client";
-
 import Link from "next/link";
+import { ArrowUpRight, FileAudio, FileImage, FileText, FileVideo, ScanLine } from "lucide-react";
+import type { DashboardDetection } from "@/types/dashboard";
+import s from "./dashboard.module.css";
 
-import Card from "@/components/ui/card";
+const mediaIcons = { image: FileImage, video: FileVideo, audio: FileAudio, text: FileText };
+const headings = ["File / media", "Prediction", "Score or evidence", "Model", "Date", "Report"];
 
-import {
-  FileAudio,
-  FileImage,
-  FileText,
-  FileVideo,
-  ShieldAlert,
-  ShieldCheck,
-} from "lucide-react";
-
-interface Detection {
-  detection_id?: number;
-  report_available?: boolean;
-  image_label?: string | null;
-
-  filename: string;
-
-  file_type: string;
-
-  media_type?: string;
-
-  prediction: string;
-
-  confidence: number | null;
-
-  model_name: string;
-
-  created_at: string;
-
+function mediaOf(item: DashboardDetection) {
+  const type = (item.media_type || item.file_type).toLowerCase();
+  return (
+    (Object.keys(mediaIcons) as (keyof typeof mediaIcons)[]).find((key) => type.startsWith(key)) ||
+    "text"
+  );
 }
 
-interface Props {
-
-  detections: Detection[];
-
-}
-
-function getMediaType(item: Detection): string {
-
-  if (item.media_type) {
-
-    return item.media_type;
-
-  }
-
-  const type = item.file_type.toLowerCase();
-
-  if (type.startsWith("image")) {
-
-    return "image";
-
-  }
-
-  if (type.startsWith("video")) {
-
-    return "video";
-
-  }
-
-  if (type.startsWith("audio")) {
-
-    return "audio";
-
-  }
-
-  return "text";
-
-}
-
-function getIcon(type: string) {
-
-  switch (type.toLowerCase()) {
-
-    case "image":
-
-      return <FileImage size={18} />;
-
-    case "video":
-
-      return <FileVideo size={18} />;
-
-    case "audio":
-
-      return <FileAudio size={18} />;
-
+function verdict(item: DashboardDetection) {
+  const text = item.media_type === "text";
+  switch (item.prediction.toLowerCase()) {
+    case "inconclusive":
+      return { style: s.unclear, label: "Inconclusive" };
+    case "fake":
+      return {
+        style: s.flag,
+        label: item.confidence == null ? "Signed AI" : text ? "Likely AI" : "Fake",
+      };
+    case "real":
+      return {
+        style: s.real,
+        label: text
+          ? "Likely human"
+          : item.media_type === "image"
+            ? "Likely photographic"
+            : "Authentic",
+      };
     default:
-
-      return <FileText size={18} />;
-
+      return { style: s.unclear, label: item.prediction };
   }
+}
 
+export function LocalDate({ value }: { value: string }) {
+  const stamp = /(Z|[+-]\d\d:\d\d)$/.test(value) ? value : value + "Z";
+  const date = new Date(stamp);
+  const full = date.toLocaleString();
+  return (
+    <time dateTime={stamp} title={full} aria-label={full}>
+      {date.toLocaleDateString(undefined, {
+        day: "numeric",
+        month: "short",
+        year: date.getFullYear() === new Date().getFullYear() ? undefined : "numeric",
+      })}
+      <small>
+        {date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false })}
+      </small>
+    </time>
+  );
 }
 
 export default function DetectionTable({
   detections,
-}: Props) {
-
-  if (!detections.length) {
-
+  history = false,
+}: {
+  detections: DashboardDetection[];
+  history?: boolean;
+}) {
+  if (!detections.length)
     return (
-
-      <Card
-        hover={false}
-        className="py-16"
-      >
-
-        <div className="text-center">
-
-          <ShieldCheck
-            size={64}
-            className="mx-auto text-violet-500"
-          />
-
-          <h3 className="mt-6 text-2xl font-bold text-white">
-
-            No Detections Yet
-
-          </h3>
-
-          <p className="mx-auto mt-3 max-w-md text-zinc-400">
-
-            Upload an image, video, audio or text file to begin AI authenticity analysis.
-
-          </p>
-
-        </div>
-
-      </Card>
-
+      <div className={s.empty}>
+        <ScanLine size={32} />
+        <strong>No detections yet</strong>
+        <p>Choose a content type above to begin your first analysis.</p>
+      </div>
     );
-
-  }
-
   return (
-
-    <Card
-      hover={false}
-      padding="none"
-      className="overflow-x-auto"
-    >
-
-      <table className="w-full">
-
-        <thead className="border-b border-white/10 bg-zinc-900/70">
-
-          <tr>
-
-            <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              File
+    <table aria-label={history ? "Detection history" : "Recent detections"} className={s.table}>
+      <thead>
+        <tr className={s.row + " " + s.head}>
+          {headings.map((title) => (
+            <th key={title} scope="col">
+              {title}
             </th>
-
-            <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              Media
-            </th>
-
-            <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              Prediction
-            </th>
-
-            <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              Model score
-            </th>
-
-            <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              Model
-            </th>
-
-            <th className="px-6 py-5 text-left text-sm font-semibold text-zinc-400">
-              Date
-            </th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {detections.map((item, index) => {
-
-            const mediaType = getMediaType(item);
-
-            return (
-
-              <tr
-                key={index}
-                className="border-b border-white/5 transition hover:bg-white/5"
-              >
-
-                <td className="px-6 py-5 font-medium text-white">
-
-                  <span className="block max-w-60 truncate" title={item.filename}>{item.filename}</span>
-                  {item.report_available && item.detection_id ? (
-                    <Link className="mt-1 inline-block text-sm text-violet-300 hover:text-white" href={`/history/${item.media_type === "text" ? "text" : "image"}/${item.detection_id}`}>View report →</Link>
-                  ) : (item.media_type === "image" || item.media_type === "text") && <span className="block text-xs text-slate-400">Summary only</span>}
-
-                </td>
-
-                <td className="px-6 py-5">
-
-                  <div className="flex items-center gap-3 text-white">
-
-                    {getIcon(mediaType)}
-
-                    <span className="capitalize">
-
-                      {mediaType}
-
-                    </span>
-
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {detections.map((item, index) => {
+          const media = mediaOf(item);
+          const Icon = mediaIcons[media];
+          const { style, label } = verdict(item);
+          const [model, ...details] = item.model_name.split(/ • | \/ (?=learned$)/);
+          const detail = details.join(" • ");
+          const hasReport = item.report_available && item.detection_id;
+          return (
+            <tr key={item.detection_id ?? index} className={s.row}>
+              <td className={s.file} data-media={media}>
+                <i>
+                  <Icon size={18} />
+                </i>
+                <div>
+                  <strong title={item.filename}>{item.filename}</strong>
+                  <small>{media}</small>
+                </div>
+              </td>
+              <td className={s.pred}>
+                <span className={s.badge + " " + style}>
+                  {item.image_label ||
+                    (history && item.media_type !== "text" && item.confidence != null
+                      ? item.prediction
+                      : label)}
+                </span>
+              </td>
+              <td className={s.evidence + " " + (item.confidence == null ? s.verified : s.number)}>
+                {item.confidence == null
+                  ? "Verified declaration"
+                  : (item.confidence * 100).toFixed(2) + "%"}
+                {history && item.confidence != null && (
+                  <div className={s.meter} aria-hidden>
+                    <span style={{ width: item.confidence * 100 + "%" }} />
                   </div>
-
-                </td>
-
-                <td className="px-6 py-5">
-
-                  {item.prediction.toLowerCase() === "inconclusive" ? (
-                    <span className="rounded-full bg-amber-500/15 px-4 py-2 text-amber-400">{item.image_label || "Inconclusive"}</span>
-                  ) : item.prediction.toLowerCase() === "fake" ? (
-
-                    <span className="inline-flex items-center gap-2 rounded-full bg-red-500/15 px-4 py-2 text-sm font-medium text-red-400">
-
-                      <ShieldAlert size={16} />
-
-                      {item.image_label || (item.confidence==null?"Signed AI":item.media_type === "text" ? "Likely AI" : "Fake")}
-
-                    </span>
-
-                  ) : (
-
-                    <span className="inline-flex items-center gap-2 rounded-full bg-green-500/15 px-4 py-2 text-sm font-medium text-green-400">
-
-                      <ShieldCheck size={16} />
-
-                      {item.image_label || (item.media_type === "text" ? "Likely human" : item.media_type==="image"?"Likely photographic":"Authentic")}
-
-                    </span>
-
-                  )}
-
-                </td>
-
-                <td className="px-6 py-5 font-semibold text-cyan-400">
-
-                  {item.confidence==null?"Verified declaration":(item.confidence * 100).toFixed(2)+"%"}
-
-                </td>
-
-                <td className="px-6 py-5 text-violet-400">
-
-                  {item.model_name}
-
-                </td>
-
-                <td className="px-6 py-5 text-zinc-400">
-
-                  {new Date(/(Z|[+-]\d\d:\d\d)$/.test(item.created_at) ? item.created_at : item.created_at + "Z").toLocaleString()}
-
-                </td>
-
-              </tr>
-
-            );
-
-          })}
-
-        </tbody>
-
-      </table>
-
-    </Card>
-
+                )}
+              </td>
+              <td className={s.model} title={item.model_name}>
+                {model}
+                {detail && <small>{detail}</small>}
+              </td>
+              <td className={s.date}>
+                <LocalDate value={item.created_at} />
+              </td>
+              <td className={s.reportCell}>
+                {hasReport ? (
+                  <Link
+                    href={`/history/${item.media_type === "text" ? "text" : "image"}/${item.detection_id}`}
+                    className={s.report}
+                    aria-label={"View report for " + item.filename}
+                  >
+                    View report <ArrowUpRight size={15} />
+                  </Link>
+                ) : (
+                  (item.media_type === "image" || item.media_type === "text") && (
+                    <small>Summary only</small>
+                  )
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
-
 }

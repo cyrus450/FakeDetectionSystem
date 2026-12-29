@@ -3,9 +3,13 @@
 import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useDropzone, type Accept, type FileRejection } from "react-dropzone";
-import { CheckCircle2, File, Upload } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, File, Upload, History, Mic, Film, X } from "lucide-react";
+import Image from "next/image";
+import Flow from "../dashboard/flow";
+import QuickActions from "../dashboard/quick-actions";
+import dashboard from "../dashboard/dashboard.module.css";
+import Scene from "../workspace/scene";
+import { RecentReports } from "../workspace/report-links";
 import FileInfo from "@/components/upload/file-info";
 import UploadPreview from "@/components/upload/upload-preview";
 import UploadProgress from "@/components/upload/upload-progress";
@@ -22,7 +26,11 @@ const ACCEPTS: Record<UploadModality, Accept> = {
   image: { "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"], "image/webp": [".webp"] },
   video: { "video/mp4": [".mp4"], "video/quicktime": [".mov"], "video/x-msvideo": [".avi"] },
   audio: { "audio/mpeg": [".mp3"], "audio/wav": [".wav"], "audio/x-wav": [".wav"] },
-  text: { "text/plain": [".txt"], "application/pdf": [".pdf"], "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] },
+  text: {
+    "text/plain": [".txt"],
+    "application/pdf": [".pdf"],
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+  },
 };
 
 const ALL_ACCEPTS: Accept = Object.assign({}, ...Object.values(ACCEPTS));
@@ -33,17 +41,26 @@ export default function UploadCard({ modality }: { modality?: UploadModality }) 
   const { upload, loading, progress, error, result, reset } = useUpload();
   const { refreshHistory } = useHistory();
 
-  const onDrop = useCallback((files: File[]) => {
-    const documentTooLarge = files[0] && /\.(txt|pdf|docx)$/i.test(files[0].name) && files[0].size > 5 * 1024 * 1024;
-    setSelectionError(documentTooLarge ? "Choose a text document up to 5 MiB." : "");
-    setSelectedFile(documentTooLarge ? null : files[0] ?? null);
-    reset();
-  }, [reset]);
-  const onDropRejected = useCallback((rejections: FileRejection[]) => {
-    reset();
-    setSelectedFile(null);
-    setSelectionError(rejections[0]?.errors[0]?.message ?? "That file is not supported on this page.");
-  }, [reset]);
+  const onDrop = useCallback(
+    (files: File[]) => {
+      const documentTooLarge =
+        files[0] && /\.(txt|pdf|docx)$/i.test(files[0].name) && files[0].size > 5 * 1024 * 1024;
+      setSelectionError(documentTooLarge ? "Choose a text document up to 5 MiB." : "");
+      setSelectedFile(documentTooLarge ? null : (files[0] ?? null));
+      reset();
+    },
+    [reset],
+  );
+  const onDropRejected = useCallback(
+    (rejections: FileRejection[]) => {
+      reset();
+      setSelectedFile(null);
+      setSelectionError(
+        rejections[0]?.errors[0]?.message ?? "That file is not supported on this page.",
+      );
+    },
+    [reset],
+  );
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop,
     onDropRejected,
@@ -67,29 +84,150 @@ export default function UploadCard({ modality }: { modality?: UploadModality }) 
     reset();
   }
 
-  if (result?.report && "kind" in result.report) return <TextReport result={result} report={result.report} onReset={startOver} />;
-  if (result?.report && !("kind" in result.report)) return <ImageReport result={result} report={result.report} onReset={startOver} />;
+  if (result?.report && "kind" in result.report)
+    return <TextReport result={result} report={result.report} onReset={startOver} />;
+  if (result?.report && !("kind" in result.report))
+    return <ImageReport result={result} report={result.report} onReset={startOver} />;
 
   const activeError = selectionError || error;
-  const heading = modality ? `${modality[0].toUpperCase()}${modality.slice(1)} upload` : "Quick upload";
-
+  const video = modality === "video",
+    audio = modality === "audio";
   return (
-    <div className="rounded-3xl border border-white/10 bg-zinc-900 p-4 sm:p-6 lg:p-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div><h2 className="text-2xl font-bold text-white">{heading}</h2><p className="mt-2 text-zinc-400">Select a file, review it, then start an authenticated AI analysis.</p></div>{selectedFile && <Button variant="outline" onClick={startOver} disabled={loading}>Remove file</Button>}</div>
-      {!modality && <Link href="/upload/image" className="mt-4 inline-flex text-sm font-semibold text-violet-300 hover:text-white">Open image analysis →</Link>}
-      {!modality && <Link href="/upload/text" className="mt-4 ml-4 inline-flex text-sm font-semibold text-teal-300 hover:text-white">Open text analysis →</Link>}
-      <div {...getRootProps()} className={`mt-6 rounded-2xl border-2 border-dashed p-6 text-center sm:p-10 ${isDragActive ? "border-violet-500 bg-violet-500/10" : "border-zinc-700 bg-zinc-950 hover:border-violet-500"}`}>
-        <input {...getInputProps()} />
-        <Upload className="mx-auto h-10 w-10 text-violet-400" />
-        <h3 className="mt-4 text-xl font-semibold text-white">{selectedFile ? "File selected" : "Drag and drop a file"}</h3>
-        <p className="mt-2 text-sm text-zinc-400">Maximum size: {modality === "image" ? "10 MiB · JPEG, PNG or WebP" : "100 MB · Text documents up to 5 MiB"}</p>
-        <Button type="button" size="lg" className="mt-5" onClick={(event) => { event.stopPropagation(); open(); }} disabled={loading}>Browse files</Button>
-        {selectedFile && <div className="mt-6 space-y-5 text-left"><div className="flex items-center gap-2 text-emerald-400"><CheckCircle2 size={20} />{selectedFile.name}</div><UploadPreview file={selectedFile} /><FileInfo file={selectedFile} /></div>}
+    <>
+      <div className="view">
+        <section
+          {...getRootProps()}
+          className={
+            "visual imageHero" + (isDragActive ? " drag" : "") + (selectedFile ? " picked" : "")
+          }
+        >
+          <input {...getInputProps({ "aria-label": "Choose file" })} />
+          {video ? (
+            <div className="filmArt">
+              <Image width={680} height={450} src="/auth/cinema.webp" alt="" unoptimized />
+            </div>
+          ) : audio ? (
+            <div className="filmArt">
+              <Flow variant="audio" />
+            </div>
+          ) : (
+            <Scene kind="scan" index={1} className="stars" />
+          )}
+          <div className="introText">
+            <div className="eyebrow">
+              {video ? (
+                <>
+                  <Film size={16} /> Video frames
+                </>
+              ) : audio ? (
+                <>
+                  <Mic size={16} />
+                  Audio signals
+                </>
+              ) : (
+                <>
+                  <Upload size={16} /> Quick upload
+                </>
+              )}
+            </div>
+            <h2>
+              {isDragActive ? (
+                "Drop to select"
+              ) : selectedFile ? (
+                "File selected"
+              ) : (
+                <>
+                  Drop a <em>{video ? "video" : audio ? "recording" : "file"}</em> here
+                </>
+              )}
+            </h2>
+            {selectedFile ? (
+              <p className="pickedName">
+                <CheckCircle2 size={18} />
+                {selectedFile.name}
+              </p>
+            ) : (
+              <p>
+                {video
+                  ? "Check a video for signs of manipulation."
+                  : audio
+                    ? "Check a recording for signs of synthetic speech."
+                    : "Check images, video, audio and text for signs of AI generation."}
+              </p>
+            )}
+            <div className="formats">
+              {video
+                ? "MP4, MOV or AVI · Up to 100 MB"
+                : audio
+                  ? "MP3 or WAV · Up to 100 MB"
+                  : "Up to 100 MB · Images up to 10 MiB · Documents up to 5 MiB"}
+            </div>
+            <div className="actions">
+              <button
+                type="button"
+                className="mainButton"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  open();
+                }}
+                disabled={loading}
+              >
+                <Upload size={17} /> Browse files
+              </button>
+              {selectedFile ? (
+                <button onClick={startOver} disabled={loading}>
+                  <X size={16} /> Remove file
+                </button>
+              ) : (
+                <Link href="/history">
+                  <History size={16} />
+                  History
+                </Link>
+              )}
+            </div>
+          </div>
+        </section>
       </div>
-      {activeError && <div className="mt-5"><ValidationMessage message={activeError} /></div>}
-      {loading && <div className="mt-5"><UploadProgress loading={loading} progress={progress} /></div>}
-      {selectedFile && !result && <Button size="lg" className="mt-5 w-full" disabled={loading} onClick={analyze}><File className="mr-2 h-4 w-4" />Analyze file</Button>}
-      {result && <div className="mt-6 space-y-4"><UploadResult result={result} filename={selectedFile?.name} mediaType={modality} /><div className="flex flex-wrap gap-3"><Button onClick={startOver}>Upload another</Button><Button asChild variant="outline"><Link href="/history">View history</Link></Button></div></div>}
-    </div>
+      {selectedFile && (
+        <div className="mediaPreview">
+          <UploadPreview file={selectedFile} />
+          <FileInfo file={selectedFile} />
+        </div>
+      )}
+      {activeError && (
+        <div role="alert" className="mt-4">
+          <ValidationMessage type="error" message={activeError} />
+        </div>
+      )}
+      {loading && (
+        <div role="status" className="mt-4">
+          <UploadProgress loading={loading} progress={progress} />
+        </div>
+      )}
+      {selectedFile && !result && (
+        <div className="view">
+          <button className="mainButton analyzeFile" disabled={loading} onClick={analyze}>
+            <File size={16} /> Analyze file
+          </button>
+        </div>
+      )}
+      {result && (
+        <div className="mediaPreview">
+          <UploadResult result={result} filename={selectedFile?.name} mediaType={modality} />
+          <div className="view">
+            <div className="actions">
+              <button onClick={startOver}>Upload another</button>
+              <Link href="/history">View history</Link>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className={dashboard.dashboard}>
+        <QuickActions />
+      </div>
+      <div className="view">
+        <RecentReports media="image" />
+      </div>
+    </>
   );
 }

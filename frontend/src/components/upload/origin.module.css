@@ -281,3 +281,31 @@
     max-height: 300px;
   }
 }
+
+.rows > section,
+.feedback,
+.strip {
+  background: linear-gradient(115deg, #101c37eb, #0a142aeb);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 0.16s;
+}
+.rows > section:hover,
+.feedback:focus-within,
+.strip:focus-within {
+  border-color: #52dcff80;
+}
+.form :is(input, textarea, select):focus-visible,
+.filter:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+.feedback .form {
+  animation: unfold 0.2s ease-out;
+}
+@keyframes unfold {
+  from {
+    opacity: 0.5;
+    transform: translateY(-3px);
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" aria-hidden="true" fill="none">
+ <defs>
+ <linearGradient id="frame" x1=".25" y1=".15" x2=".75" y2=".99"><stop stop-color="#5efcff"/><stop offset=".41" stop-color="#259aff"/><stop offset=".7" stop-color="#697cff"/><stop offset="1" stop-color="#ca67ff"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#f2feff"/><stop offset=".6" stop-color="#53e7ff"/><stop offset="1" stop-color="#08b1ff"/></radialGradient>
+ <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#3aefff"/><stop offset=".9" stop-color="#2542d0" stop-opacity=".48"/></linearGradient>
+ <linearGradient id="ridge2" x2="0.9" y2="1"><stop stop-color="#5d53fa"/><stop offset=".9" stop-color="#822aff" stop-opacity=".08"/></linearGradient>
+ <filter id="neon" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5"/></filter>
+ <g id="tile">
+  <rect x="34" y="23" width="94" height="74" rx="9" fill="#071751" fill-opacity=".76" stroke="url(#frame)" stroke-width="2"/>
+  <rect x="37" y="26" width="88" height="68" rx="7" stroke="#3b85ff" opacity=".58"/>
+  <path d="M37 75L64 48L84 70L91 64L125 90L122 93L43 94Q37 93 37 87Z" fill="url(#ridge)"/>
+  <path d="M55 94L97 51L125 79V88Q125 94 118 94Z" fill="url(#ridge2)"/>
+  <path d="M37 75L64 48L78 64M47 94L91 55L125 82" stroke="#6be9ff" stroke-width="1.65"/>
+  <circle cx="107" cy="42" r="8" fill="url(#sun)"/>
+  <path d="M64 48L58 77L81 94L91 55L113 94L120 79M38 75L58 77L78 64L91 55L100 78L125 82M58 77L43 94M75 69L80 93L101 78L114 94M91 55L84 77L100 78" stroke="#70dfff" stroke-width=".6" opacity=".72"/>
+ </g>
+ </defs>
+ <g transform="translate(-1 1) skewY(-6) rotate(-5 76 62)">
+  <rect x="51" y="40" width="94" height="74" rx="10" fill="#371c97" fill-opacity=".36" stroke="#bc66ff" stroke-width="1.4"/>
+  <rect x="43" y="32" width="94" height="74" rx="10" fill="#1537ac" fill-opacity=".6" stroke="#467aff" stroke-width="1.7"/>
+  <use href="#tile" filter="url(#neon)"/><use href="#tile"/>
+  <path d="M19 63H143" stroke="#20eaff" stroke-width="3.2" filter="url(#neon)"/>
+  <path d="M18 63H143" stroke="#b1ffff" stroke-width="1"/>
+  <g fill="#e1ffff"><circle cx="34" cy="63" r="1.6"/><circle cx="128" cy="63" r="2.1"/><circle cx="98" cy="23" r="1.4"/><circle cx="64" cy="48" r="1.5"/></g>
+ </g>
+</svg>
