@@ -1,10 +1,10 @@
-![AI Authenticity — Fake Detection System. Local image and text analysis.](docs/assets/cover.svg)
+[![AI Authenticity — the dashboard cycles through a portrait, film strip, waveform and open book](docs/assets/hologram.gif)](#inside-the-application)
 
 # Fake Detection System
 
 Analyze a photo or a piece of English writing, inspect the evidence behind the result and download a private PDF or JSON report. **Vision V3** distinguishes image generation from possible face edits and checks signed creation records. **Text v1.1** scores passages and shows how the different models contributed. Either system can request review.
 
-[First installation](#first-installation) · [Restart and recovery](docs/operations.md) · [Swagger walkthrough](#test-an-upload-in-swagger) · [API recipes](docs/api.md) · [Inside the models](#inside-the-models) · [Measured results](#measured-results) · [Repository map](#repository-map)
+[Interface preview](#inside-the-application) · [First installation](#first-installation) · [Restart and recovery](docs/operations.md) · [Swagger walkthrough](#test-an-upload-in-swagger) · [API recipes](docs/api.md) · [Inside the models](#inside-the-models) · [Measured results](#measured-results) · [Repository map](#repository-map)
 
 ## Start the project
 
@@ -131,12 +131,19 @@ The application also starts audio and video loaders. This first run can fetch Wa
 
 ## Inside the application
 
-| [Image workspace](http://127.0.0.1:3000/upload/image) | [Text report](http://127.0.0.1:3000/upload/text) |
-| --- | --- |
-| [![Image upload and evidence types](docs/assets/image-workspace.png)](docs/assets/image-workspace.png) | [![Example text report with a review decision](docs/assets/text-workspace.png)](docs/assets/text-workspace.png) |
-| Check camera history, signatures, model evidence, regions and faces. | Compare passages, model contributions, writing patterns and benchmark errors. |
+These screenshots show the [frontend upgrade in PR #1](https://github.com/cyrus450/FakeDetectionSystem/pull/1) with sample account data. Select any image to see it at full size.
 
-These screenshots use a demonstration account. Open either image for the full view.
+| Sign in | Dashboard |
+| --- | --- |
+| [![Sign in](docs/assets/login.webp)](docs/assets/login.webp) | [![Dashboard](docs/assets/dashboard.webp)](docs/assets/dashboard.webp) |
+
+| Image analysis | Text analysis |
+| --- | --- |
+| [![Image analysis](docs/assets/upload-image.webp)](docs/assets/upload-image.webp) | [![Text analysis](docs/assets/upload-text.webp)](docs/assets/upload-text.webp) |
+
+| File upload | Model registry |
+| --- | --- |
+| [![File upload](docs/assets/upload.webp)](docs/assets/upload.webp) | [![Model registry](docs/assets/models.webp)](docs/assets/models.webp) |
 
 ```mermaid
 flowchart LR
