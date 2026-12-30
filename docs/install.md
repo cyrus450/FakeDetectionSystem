@@ -75,7 +75,7 @@ The repair list covers 20 pinned vision and text files plus the two InsightFace 
 
 ## Verification
 
-The regular GitHub workflow checks a fresh npm installation, advisories, lint, production build, Chromium animation controls, mobile registration, installer recovery and repeated PostgreSQL initialization. The separate **Full model installation** workflow is available from the Actions tab. Run it manually to exercise large external downloads, offline startup, real inference and PDF/JSON exports in a disposable environment. It uses Git LFS bandwidth and external model hosts. Check their usage terms first.
+The regular GitHub workflow checks a fresh npm installation, advisories, lint, production build, Chromium animation controls, mobile registration, installer recovery and repeated PostgreSQL initialization. Choose **Verify public model downloads** to check the 22 installer-managed files against their digests and fetch the external framework assets from an empty cache on Linux. This downloads several GB without running inference. The separate **Full model installation** workflow is available from the Actions tab. Run it manually to exercise large external downloads, offline startup, real inference and PDF/JSON exports in a disposable environment. It uses Git LFS bandwidth and external model hosts. Check their usage terms first.
 
 For local verification after setup, run the following before starting the API.
 

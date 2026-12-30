@@ -1,9 +1,6 @@
 name: Verify public model downloads
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/reliable-install]
-    paths: [.github/workflows/assets.yml]
 permissions:
   contents: read
 jobs:
