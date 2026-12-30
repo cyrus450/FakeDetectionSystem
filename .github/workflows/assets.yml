@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
       - name: Install download tools
         run: |
-          grep -Ei '^(requests|huggingface_hub)==' requirements.txt > "$RUNNER_TEMP/tools.txt"
+          grep -Ei '^(requests|huggingface_hub|scikit-learn)==' requirements.txt > "$RUNNER_TEMP/tools.txt"
           python -m pip install -r "$RUNNER_TEMP/tools.txt"
       - run: python -m backend.evaluation.vision.install
       - run: python -m scripts.install_faces
