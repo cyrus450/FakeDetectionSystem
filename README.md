@@ -77,6 +77,8 @@ npm run dev -- --hostname 127.0.0.1 --port 3000
 
 Open [the web app](http://127.0.0.1:3000), [register](http://127.0.0.1:3000/register) or [sign in](http://127.0.0.1:3000/login). Try [Image analysis](http://127.0.0.1:3000/upload/image) or [Text analysis](http://127.0.0.1:3000/upload/text). The [history page](http://127.0.0.1:3000/history) reopens saved reports.
 
+[Forgot password?](http://127.0.0.1:3000/forgot-password) Use the exact email you registered with. For existing installations, run `python3.11 manage.py database` once before restarting the backend. Administrators can [configure a Gmail sender on macOS or use an SMTP provider](docs/operations.md#password-recovery). Once configured, users receive reset codes in their inbox and finish in the browser.
+
 ### Terminal 3 · Optional checks
 
 ```zsh

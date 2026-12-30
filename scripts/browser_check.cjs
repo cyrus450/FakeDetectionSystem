@@ -88,6 +88,25 @@ async function checkWorkspace(page) {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.setViewportSize({ width: 1280, height: 800 });
     await checkWorkspace(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route("**/auth/forgot-password", route =>
+      route.fulfill({ status: 202, json: { delivery: "email" } }));
+    await page.route("**/auth/reset-password", route =>
+      route.fulfill({ json: { status: "success" } }));
+    await page.getByRole("link", { name: "Forgot password?" }).click();
+    await page.waitForURL(base + "/forgot-password");
+    await page.getByPlaceholder("Enter your email").fill("demo@example.com");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByText(/check your inbox/).waitFor();
+    assert.equal(await page.getByText(/terminal|backend.recovery_code/).count(), 0);
+    await page.getByPlaceholder("Paste your code").fill("a".repeat(32));
+    await page.getByPlaceholder("At least 12 characters").fill("test-only-password");
+    await page.getByPlaceholder("Repeat your new password").fill("test-only-password");
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole("button", { name: "Reset password", exact: true }).click();
+    await page.getByRole("heading", { name: "Password updated" }).waitFor();
+    await page.getByRole("link", { name: "Sign in" }).click();
+    await page.waitForURL(base + "/login");
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

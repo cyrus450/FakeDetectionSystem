@@ -12,6 +12,8 @@ The running server describes its request schemas at [openapi.json](http://127.0.
 | Model registry | `GET /models/` | Public, some models register on first use |
 | Create account | `POST /auth/register` | JSON with name, email and password |
 | Sign in | `POST /auth/login` | JSON with email and password |
+| Request recovery | `POST /auth/forgot-password` | JSON with `email`. Returns 202 and delivery mode `local` or `email` |
+| Reset password | `POST /auth/reset-password` | JSON with `email`, single-use `code` and new `password` |
 | Current user | `GET /auth/me` | Bearer token |
 | Image | `POST /detect/image` | Multipart `file`, JPEG, PNG or WebP, 10 MiB and 25 MP maximum |
 | Text | `POST /detect/text` | Multipart `text` or `file`, TXT, DOCX or text PDF |
@@ -53,7 +55,7 @@ fds_request() {
 fds_request "$API/auth/me"
 ```
 
-Login failure usually means incorrect credentials or a stopped server. Check the exact email including case. For authorized local account recovery see [password reset](operations.md#inspect-registered-accounts-and-history). Repeat login after restarting the API if it uses the temporary signing key.
+Login failure usually means incorrect credentials or a stopped server. Check the exact email including case. For authorized local account recovery see [password reset](operations.md#password-recovery). Repeat login after restarting the API if it uses the temporary signing key.
 
 ## Run two analyses
 

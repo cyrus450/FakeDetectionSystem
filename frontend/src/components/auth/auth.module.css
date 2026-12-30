@@ -552,7 +552,7 @@
   outline-offset: 4px;
 }
 .card:focus-within,
-.card:focus-within :is(header, .field, .submit, .footer) {
+.card:focus-within :is(header, .field, .forgot, .submit, .footer) {
   animation-duration: 0s;
   animation-delay: 0s;
 }
@@ -827,5 +827,59 @@
   .submit svg,
   .controls svg {
     transform: none !important;
+  }
+}
+
+.passwordRow {
+  position: relative;
+}
+.passwordRow .field {
+  animation-delay: 0.51s;
+}
+.forgot,
+.note button {
+  color: var(--cyan);
+  font-weight: 600;
+  cursor: pointer;
+}
+.forgot {
+  position: absolute;
+  right: 0;
+  top: -0.4rem;
+  padding-block: 0.4rem;
+  font-size: 0.9rem;
+  animation: revealLink 0.45s 0.51s backwards;
+}
+@keyframes revealLink {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+.forgot:hover,
+.note button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note {
+  color: var(--muted);
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.note strong {
+  color: #eef4ff;
+}
+.note button {
+  display: block;
+  margin-top: 0.45rem;
+}
+@media (max-width: 360px) {
+  .forgot {
+    position: static;
+    display: block;
+    text-align: right;
+    margin-top: 0.4rem;
   }
 }

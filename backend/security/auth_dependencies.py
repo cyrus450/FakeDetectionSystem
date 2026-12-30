@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from backend.database.session import get_db
 
-from backend.security.jwt_handler import decode_access_token
+from backend.security.jwt_handler import decode_access_token, session_tag
 from backend.services.user_service import get_user_by_email
 
 
@@ -54,5 +54,8 @@ def get_current_user(
             detail="User not found."
         )
 
+
+    if payload.get("session") != session_tag(user.password_hash):
+        raise HTTPException(status_code=401, detail="Please sign in again.")
 
     return user

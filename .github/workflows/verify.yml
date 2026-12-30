@@ -22,7 +22,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run build
-      - name: Check login animations and mobile registration
+      - name: Check animations, registration and password recovery
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" playwright@1.58.2
           npm run start -- --hostname 127.0.0.1 &
@@ -49,9 +49,9 @@ jobs:
           python-version: '3.11'
       - run: |
           python -m venv .venv
-          grep -Ei '^(requests|sqlalchemy|psycopg|psycopg-binary)==' requirements.txt > "$RUNNER_TEMP/db.txt"
+          grep -Ei '^(requests|sqlalchemy|psycopg|psycopg-binary|fastapi|httpx|starlette|pydantic|python-jose\[cryptography\]|passlib|bcrypt|email-validator)==' requirements.txt > "$RUNNER_TEMP/db.txt"
           .venv/bin/python -m pip install -r "$RUNNER_TEMP/db.txt"
-          .venv/bin/python -m unittest scripts.test_install
+          .venv/bin/python -m unittest scripts.test_install backend.tests.test_password_reset
           python manage.py database
           python manage.py database
           .venv/bin/python -c 'from scripts.check_setup import database; database()'

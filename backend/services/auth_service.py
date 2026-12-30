@@ -6,7 +6,7 @@ from backend.security.hashing import (
 )
 
 from backend.security.jwt_handler import (
-    create_access_token
+    create_access_token, session_tag
 )
 
 from backend.services.user_service import (
@@ -75,6 +75,7 @@ def login_user(
         {
             "sub": user.email,
             "user_id": user.id,
+            "session": session_tag(user.password_hash),
             "name": user.name
         }
     )

@@ -62,7 +62,8 @@ def api(base):
     info = requests.get(base + "/openapi.json", timeout=8)
     info.raise_for_status()
     paths = info.json()["paths"]
-    for path in ("/auth/login", "/detect/image", "/detect/text", "/history/", "/models/"):
+    for path in ("/auth/login", "/auth/forgot-password", "/auth/reset-password",
+                 "/detect/image", "/detect/text", "/history/", "/models/"):
         if path not in paths:
             raise ValueError(f"Missing {path}")
     response = requests.get(base + "/auth/me", timeout=8)

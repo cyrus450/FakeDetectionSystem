@@ -36,6 +36,15 @@ class AuthService {
     return response.data;
   }
 
+  async requestReset(email: string): Promise<"local" | "email"> {
+    const { data } = await api.post("/auth/forgot-password", { email });
+    return data.delivery;
+  }
+
+  async resetPassword(email: string, code: string, password: string) {
+    await api.post("/auth/reset-password", { email, code, password });
+  }
+
   // ----------------------------
   // Current User
   // ----------------------------

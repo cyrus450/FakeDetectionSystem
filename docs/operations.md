@@ -129,6 +129,33 @@ read "account_email?Exact account email: "
 python -m backend.reset_local_password "$account_id" "$account_email"
 ```
 
+### Password recovery
+
+Open **Forgot password?** on the sign-in page. Enter the registered email with the same capitalization. Existing installations need `python3.11 manage.py database` once to create the `password_resets` table. Restart FastAPI after upgrading. Sessions issued before this upgrade require a fresh sign-in.
+
+Once a sender is configured, users receive a single-use code at their registered email address. Paste the code in the browser, enter the new password twice and sign in again. Use at least 12 characters and at most 72 UTF-8 bytes. Codes expire after 15 minutes. Wait one minute before requesting another. Each new code replaces the previous one. The web API never returns a code. A successful reset ends previous sessions and preserves uploads and reports.
+
+#### Gmail setup on a Mac
+
+1. Install the updated requirements in the project virtual environment. If you already have the rest of the dependencies, run `.venv/bin/python -m pip install keyring==25.7.0` once. Start the updated backend.
+2. In Finder, open [Configure Gmail.command](../scripts/Configure%20Gmail.command) in the scripts folder. Use a sender account you control. The assistant can open [Google App Passwords](https://myaccount.google.com/apppasswords). See [Google’s app password requirements](https://support.google.com/mail/answer/185833) if this option is missing.
+3. Enter the 16-character Google app password in the private Mac prompt. Never enter your regular Google password. The assistant checks the SMTP login over STARTTLS and stores the app password in macOS Keychain under `FakeDetectionSystem SMTP`. Only the sender address goes into the ignored `.local/gmail-sender` file. Run the backend as the same macOS user.
+4. Select **Send test** to verify delivery to the sender’s inbox. Then use **Forgot password?** with a registered mailbox you control. The updated backend reads the setting on each request. No restart is required after the assistant finishes.
+
+To rotate the app password, run the assistant again. To disconnect the sender, remove the local sender file and the corresponding Keychain item and revoke the app password in the Google account. When changing senders, also revoke the previous sender’s app password.
+
+#### Other SMTP providers and deployments
+
+Set `SMTP_HOST`, `SMTP_FROM` and optionally `SMTP_PORT` in the backend environment. Port 587 uses STARTTLS and port 465 uses implicit TLS. For authenticated mail, provide `SMTP_USER` and `SMTP_PASSWORD` through your secret manager. Restart FastAPI and test with a mailbox you control. Keep these values out of browser configuration and version control. An explicit `SMTP_HOST` overrides Mac setup. An empty value disables email delivery.
+
+For privacy, the request response is the same for known and unknown addresses. It confirms acceptance only. If a message is missing, check the exact capitalization, spam folder, provider delivery logs and backend log. When Google rejects a login, rerun setup with a valid app password.
+
+#### Offline administrator recovery
+
+If email is disabled, an authorized local administrator can issue a code from the project root in a private terminal. Run `.venv/bin/python -m backend.recovery_code` on macOS or Linux, or `.venv\Scripts\python.exe -m backend.recovery_code` on Windows. Verify the account owner before handing over the code.
+
+Recovery requests and redemption attempts share a limit of 20 per client IP per 10 minutes per backend process. Use a shared rate limit at the gateway for multi-worker deployments. A separate database cooldown controls code issuance for each account.
+
 ### Back up and restore safely
 
 Pause uploads before taking a consistent backup. Save both database records and the originals. Keep the backup outside the checkout and protect it like the originals.

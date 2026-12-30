@@ -206,3 +206,6 @@ reportlab==4.5.1
 pypdf==7.3.1
 langid==1.1.6
 c2pa-python==0.39.1
+
+# Store the local recovery sender in macOS Keychain
+keyring==25.7.0; sys_platform == "darwin"
