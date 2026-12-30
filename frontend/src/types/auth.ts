@@ -28,6 +28,7 @@ export interface AuthContextType {
   user: User | null;
   token: string | null;
   loading: boolean;
+  sessionExpired: boolean;
 
   login: (email: string, password: string) => Promise<void>;
 

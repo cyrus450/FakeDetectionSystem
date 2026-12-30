@@ -104,7 +104,7 @@ export default function UploadCard({ modality }: { modality?: UploadModality }) 
           <input {...getInputProps({ "aria-label": "Choose file" })} />
           {video ? (
             <div className="filmArt">
-              <Image width={680} height={450} src="/auth/cinema.webp" alt="" unoptimized />
+              <Image width={680} height={450} src="/auth/cinema.webp" alt="" loading="eager" unoptimized />
             </div>
           ) : audio ? (
             <div className="filmArt">

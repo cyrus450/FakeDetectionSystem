@@ -11,13 +11,14 @@ interface AppShellProps {
 }
 
 export function WorkspaceGate({ children }: AppShellProps) {
-  const { user, loading } = useAuth();
+  const { user, loading, sessionExpired } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!loading && !user) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
-  }, [loading, pathname, router, user]);
+    if (loading || user) return;
+    router.replace(sessionExpired ? "/login" : `/login?next=${encodeURIComponent(pathname)}`);
+  }, [loading, pathname, router, sessionExpired, user]);
 
   if (loading || !user) {
     return (
