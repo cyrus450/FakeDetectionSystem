@@ -17,7 +17,7 @@ export default function UploadProgress({
 
   return (
 
-    <div className="space-y-5 rounded-3xl border border-white/10 bg-zinc-900/60 p-6">
+    <div className="space-y-5 rounded-2xl border border-white/10 bg-[#101c36]/70 p-6">
 
       <div className="flex items-center justify-between">
 
@@ -49,7 +49,7 @@ export default function UploadProgress({
 
             </h3>
 
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-[#b5c7e5]">
 
               {loading
                 ? "Your file is being uploaded and processed by the AI engine."

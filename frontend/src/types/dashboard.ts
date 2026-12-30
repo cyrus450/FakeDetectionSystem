@@ -11,6 +11,9 @@ export interface DashboardStat {
 }
 
 export interface DashboardDetection {
+  detection_id?: number;
+  report_available?: boolean;
+  image_label?: string | null;
   filename: string;
   file_type: string;
   media_type: string;

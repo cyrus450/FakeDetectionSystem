@@ -1,14 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+
 import { useDropzone } from "react-dropzone";
 import {
-  ArrowUpRight,
-  BookOpenText,
+  Info,
   FileUp,
-  ChevronRight,
-  History,
   FileText,
   TextCursorInput,
   LoaderCircle,
@@ -17,33 +14,25 @@ import {
   ScanText,
   ChartNoAxesCombined,
   Highlighter,
-  FileDown,
+  FileLock2,
 } from "lucide-react";
 import api, { getApiErrorMessage } from "@/lib/api";
 import { useHistory } from "@/hooks/use-history";
 import type { DetectionResponse } from "@/services/upload.service";
 import TextReport from "./text-report";
 import s from "./image.module.css";
-import t from "./text.module.css";
-
+import Scene from "../workspace/scene";
+import { Features, RecentReports } from "../workspace/report-links";
 const features = [
   [
     Highlighter,
-    "Read passage by passage",
-    "Inspect changes in writing patterns and see how selected sentences affect the score.",
+    "Passage highlights",
+    "See how writing patterns change across the text.",
+    "185,140,255",
   ],
-  [
-    ChartNoAxesCombined,
-    "Compare the models",
-    "Explore writing style, model scores and performance on unseen excerpts.",
-  ],
-  [
-    FileDown,
-    "Keep a private report",
-    "Save PDF or JSON with the full text or download a redacted version.",
-  ],
+  [ChartNoAxesCombined, "Model comparison", "Compare signals from each detector.", "66,217,255"],
+  [FileLock2, "Private exports", "Save a full or redacted PDF or JSON report.", "96,228,192"],
 ] as const;
-
 export default function TextWorkspace() {
   const [mode, setMode] = useState<"paste" | "file">("paste");
   const [draft, setDraft] = useState("");
@@ -51,23 +40,17 @@ export default function TextWorkspace() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<DetectionResponse>();
-  const { history, refreshHistory } = useHistory();
-  const recent = history
-    .filter((x) => x.media_type === "text" && x.report_available)
-    .slice(0, 3);
+  const { refreshHistory } = useHistory();
   const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
   const characters = Array.from(draft).length;
   const paragraphs = draft.trim() ? draft.trim().split(/\n\s*\n/).length : 0;
-  const sentences = draft.trim()
-    ? draft.trim().split(/(?<=[.!?])\s+|\n+/).length
-    : 0;
+  const sentences = draft.trim() ? draft.trim().split(/(?<=[.!?])\s+|\n+/).length : 0;
   const exceeded = words > 12000 || characters > 100000;
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     accept: {
       "text/plain": [".txt"],
       "application/pdf": [".pdf"],
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
-        [".docx"],
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
     },
     multiple: false,
     disabled: busy,
@@ -77,11 +60,7 @@ export default function TextWorkspace() {
     minSize: 1,
     onDrop(files, invalid) {
       setFile(files[0] ?? null);
-      setError(
-        invalid.length
-          ? "Choose one non-empty TXT, PDF or DOCX file up to 5 MiB."
-          : "",
-      );
+      setError(invalid.length ? "Choose one non-empty TXT, PDF or DOCX file up to 5 MiB." : "");
     },
   });
   async function submit() {
@@ -95,8 +74,7 @@ export default function TextWorkspace() {
       const response = await api.post<DetectionResponse>("/detect/text", data, {
         timeout: 240000,
       });
-      if (!response.data.report || !("kind" in response.data.report))
-        throw Error("Missing report");
+      if (!response.data.report || !("kind" in response.data.report)) throw Error("Missing report");
       setResult(response.data);
       void refreshHistory();
     } catch (e) {
@@ -113,29 +91,13 @@ export default function TextWorkspace() {
     window.scrollTo({ top: 0 });
   }
   if (result?.report && "kind" in result.report)
-    return (
-      <TextReport report={result.report} result={result} onReset={reset} />
-    );
+    return <TextReport report={result.report} result={result} onReset={reset} />;
   return (
-    <div className={s.workspace}>
-      <header className={s.heading}>
-        <div>
-          <span className={s.eyebrow}>
-            <BookOpenText size={16} />
-            Writing analysis
-          </span>
-          <h1>Text analysis</h1>
-          <p>Explore signs of AI writing in an English document.</p>
-        </div>
-        <Link className={s.secondary} href="/history">
-          <History size={16} />
-          View history
-        </Link>
-      </header>
-      <div className={t.layout}>
-        <section className={`${s.panel} ${t.entry}`}>
-          <div className={t.toolbar}>
-            <div className={t.modes}>
+    <div className="view" data-page="text">
+      <section className="writing">
+        <div className="panel editor" aria-busy={busy}>
+          <div className="bar">
+            <div className="segments" role="group" aria-label="Text input method">
               <button
                 disabled={busy}
                 aria-pressed={mode === "paste"}
@@ -161,7 +123,7 @@ export default function TextWorkspace() {
             </div>
             {(mode === "paste" ? draft : file) && (
               <button
-                className={s.link}
+                className="erase"
                 disabled={busy}
                 onClick={() => {
                   if (mode === "paste") setDraft("");
@@ -176,7 +138,7 @@ export default function TextWorkspace() {
           </div>
           {mode === "paste" ? (
             <>
-              <div className={t.pad}>
+              <div className="paper">
                 <textarea
                   aria-label="Document text"
                   spellCheck={false}
@@ -188,145 +150,97 @@ export default function TextWorkspace() {
                     setError("");
                   }}
                 />
-                <div className={t.counter}>
+                <div className="count">
                   <strong>{words.toLocaleString()} words</strong>
                   <span>{characters.toLocaleString()} characters</span>
                   <span>{sentences} sentences</span>
                   <span>{paragraphs} paragraphs</span>
                 </div>
               </div>
-              <p className={t.hint}>
-                {exceeded
-                  ? "Use up to 12,000 words and 100,000 characters."
-                  : words === 0
-                    ? "Use 80 or more words for a decision. Up to 12,000 words."
-                    : words < 80
-                      ? "Short text will receive an inconclusive result."
-                      : `About ${Math.ceil(words / 220)} min to read · English prose`}
-              </p>
             </>
           ) : (
             <div
               {...getRootProps()}
-              className={t.drop}
+              className={isDragActive ? "doc drag" : "doc"}
               data-active={isDragActive}
             >
               <input {...getInputProps({ "aria-label": "Upload document" })} />
               <FileText size={44} />
-              <h2>
-                {file
-                  ? file.name
-                  : isDragActive
-                    ? "Drop to select"
-                    : "Drop a document here"}
-              </h2>
+              <h3>{file ? file.name : isDragActive ? "Drop to select" : "Drop a document here"}</h3>
               <p>
                 {file
                   ? `${(file.size / 1024).toFixed(1)} KiB`
                   : "TXT, text-based PDF or DOCX · Up to 5 MiB"}
               </p>
-              <button className={s.secondary} onClick={open} disabled={busy}>
+              <button className="secondary" onClick={open} disabled={busy}>
                 {file ? "Replace document" : "Browse files"}
               </button>
-              <small>
-                Up to 12,000 words, 100,000 characters and 80 PDF pages.
-              </small>
+              <small>Up to 12,000 words, 100,000 characters and 80 PDF pages.</small>
             </div>
           )}
           {error && (
-            <p role="alert" className={s.error}>
+            <p role="alert" className="problem">
               {error}
             </p>
           )}
-          <button
-            className={`${s.primary} ${t.run}`}
-            disabled={busy || (mode === "paste" ? !words || exceeded : !file)}
-            onClick={submit}
-          >
-            {busy ? (
-              <>
-                <LoaderCircle className={s.spin} size={19} />
-                Analyzing document…
-              </>
-            ) : (
-              <>
-                <ScanText size={19} />
-                Analyze text
-              </>
-            )}
-          </button>
+          <div className="bar bottom">
+            <small
+              className={
+                mode === "paste" && (exceeded || (words > 0 && words < 80)) ? "hint warn" : "hint"
+              }
+            >
+              {mode === "paste"
+                ? exceeded
+                  ? "Use up to 12,000 words and 100,000 characters."
+                  : words === 0
+                    ? "Use 80 or more words for a decision. Up to 12,000 words."
+                    : words < 80
+                      ? "Short text will receive an inconclusive result."
+                      : `About ${Math.ceil(words / 220)} min to read · English prose`
+                : "English prose · 80+ words recommended"}
+            </small>
+            <button
+              className="mainButton"
+              disabled={busy || (mode === "paste" ? !words || exceeded : !file)}
+              onClick={submit}
+            >
+              {busy ? (
+                <>
+                  <LoaderCircle className={s.spin} size={19} />
+                  Analyzing document…
+                </>
+              ) : (
+                <>
+                  <ScanText size={19} />
+                  Analyze text
+                </>
+              )}
+            </button>
+          </div>
           {busy && (
-            <p role="status">
-              Processing all passages locally. Long documents can take a moment.
-            </p>
+            <p role="status">Processing all passages locally. Long documents can take a moment.</p>
           )}
-          <div className={s.uploadFoot}>
-            <LockKeyhole size={15} />
-            Your document and report will be saved to your account.
+        </div>
+        <div className="panel textArt">
+          <div className="bookScene">
+            <Scene kind="book" />
           </div>
-        </section>
-        <aside className={`${s.panel} ${t.introduction}`}>
-          <div aria-hidden="true" className={t.paper}>
-            <div>
-              {[78, 96, 84, 66, 95, 47].map((w, i) => (
-                <span key={i} style={{ width: `${w}%` }} />
-              ))}
-            </div>
-            <ScanText size={35} />
+          <div className="textFeatures">
+            <h3>Inside your report</h3>
+            <Features items={features} />
           </div>
-          <h2>Inside your report</h2>
-          <div className={s.features}>
-            {features.map(([Icon, name, detail]) => (
-              <div className={s.feature} key={name}>
-                <span>
-                  <Icon size={20} />
-                </span>
-                <div>
-                  <h3>{name}</h3>
-                  <p>{detail}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </aside>
+        </div>
+      </section>
+      <RecentReports media="text" />
+      <div className="caption">
+        <Info size={15} />
+        Writing style alone cannot establish authorship. Use these estimates alongside drafts and
+        editing history.
       </div>
-      {recent.length > 0 && (
-        <section>
-          <div className={s.row}>
-            <h2>Recent text reports</h2>
-            <Link className={s.link} href="/history">
-              All history <ArrowUpRight size={16} />
-            </Link>
-          </div>
-          <div className={s.recent}>
-            {recent.map((row) => (
-              <Link
-                className={s.item}
-                key={row.detection_id}
-                href={`/history/text/${row.detection_id}`}
-              >
-                <FileText size={20} />
-                <div>
-                  <strong>{row.filename}</strong>
-                  <small>
-                    #{row.detection_id} ·{" "}
-                    {row.prediction === "Fake"
-                      ? "Likely AI"
-                      : row.prediction === "Real"
-                        ? "Likely human"
-                        : "Inconclusive"}
-                  </small>
-                </div>
-                <ChevronRight size={15} />
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-      <p className={s.tip}>
-        Use these estimates alongside drafts and editing history. Writing style
-        alone cannot establish authorship.
-      </p>
+      <div className="caption">
+        <LockKeyhole size={15} />
+        Your document and report will be saved to your account.
+      </div>
     </div>
   );
 }

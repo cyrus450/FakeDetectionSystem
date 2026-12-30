@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { LockKeyhole, Mail, UserRound } from "lucide-react";
+import { AuthError, AuthField, AuthSubmit } from "./auth-controls";
 
 import { useAuth } from "@/hooks/use-auth";
 import { getApiErrorMessage } from "@/lib/api";
@@ -63,89 +63,37 @@ export default function RegisterForm() {
   }
 
   return (
-
-    <form
-      onSubmit={handleRegister}
-      className="space-y-6"
-    >
-
-      <div>
-
-        <label className="mb-2 block text-sm text-zinc-300">
-          Full Name
-        </label>
-
-        <Input
-          value={name}
-          onChange={(e) =>
-            setName(e.target.value)
-          }
-          placeholder="Enter your name"
-          required
-        />
-
-      </div>
-
-      <div>
-
-        <label className="mb-2 block text-sm text-zinc-300">
-          Email
-        </label>
-
-        <Input
-          type="email"
-          value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
-          placeholder="Enter your email"
-          required
-        />
-
-      </div>
-
-      <div>
-
-        <label className="mb-2 block text-sm text-zinc-300">
-          Password
-        </label>
-
-        <Input
-          type="password"
-          value={password}
-          onChange={(e) =>
-            setPassword(e.target.value)
-          }
-          placeholder="Enter your password"
-          required
-        />
-
-      </div>
-
-      {error && (
-
-        <div className="rounded-xl bg-red-500/10 p-3 text-sm text-red-400">
-
-          {error}
-
-        </div>
-
-      )}
-
-      <Button
-        type="submit"
-        className="w-full"
-        disabled={loading}
-      >
-
-        {loading
-          ? "Creating Account..."
-          : "Create Account"}
-
-      </Button>
-
+    <form onSubmit={handleRegister}>
+      <AuthField
+        label="Full Name"
+        icon={UserRound}
+        placeholder="Enter your name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        required
+      />
+      <AuthField
+        label="Email"
+        icon={Mail}
+        type="email"
+        placeholder="Enter your email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <AuthField
+        label="Password"
+        icon={LockKeyhole}
+        type="password"
+        placeholder="Enter your password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+      {error && <AuthError message={error} />}
+      <AuthSubmit loading={loading}>
+        {loading ? "Creating Account..." : "Create Account"}
+      </AuthSubmit>
     </form>
-
   );
-
 }

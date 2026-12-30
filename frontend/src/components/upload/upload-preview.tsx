@@ -32,7 +32,7 @@ export default function UploadPreview({
 
     return (
 
-      <div className="overflow-hidden rounded-3xl border border-white/10">
+      <div className="overflow-hidden rounded-2xl border border-white/10">
 
         {/* Local blob URLs stay in the browser and bypass the image optimizer. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,7 +56,7 @@ export default function UploadPreview({
 
     return (
 
-      <div className="overflow-hidden rounded-3xl border border-white/10 bg-black">
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
 
         <video
           controls
@@ -84,7 +84,7 @@ export default function UploadPreview({
 
     return (
 
-      <div className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-zinc-900 p-10">
+      <div className="flex flex-col items-center gap-6 rounded-2xl border border-white/10 bg-[#101c36]/70 p-10">
 
         <FileAudio
           size={72}
@@ -120,7 +120,7 @@ export default function UploadPreview({
 
     return (
 
-      <div className="flex min-h-[260px] items-center justify-center rounded-3xl border border-white/10 bg-zinc-900">
+      <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-white/10 bg-[#101c36]/70">
 
         <div className="text-center">
 
@@ -133,7 +133,7 @@ export default function UploadPreview({
             Text File Selected
           </h3>
 
-          <p className="mt-2 text-zinc-400">
+          <p className="mt-2 text-[#b5c7e5]">
             {file.name}
           </p>
 
@@ -151,7 +151,7 @@ export default function UploadPreview({
 
   return (
 
-    <div className="flex min-h-[260px] items-center justify-center rounded-3xl border border-white/10 bg-zinc-900">
+    <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-white/10 bg-[#101c36]/70">
 
       <div className="text-center">
 
@@ -160,7 +160,7 @@ export default function UploadPreview({
           className="mx-auto text-violet-400"
         />
 
-        <p className="mt-5 text-zinc-400">
+        <p className="mt-5 text-[#b5c7e5]">
           Preview not available.
         </p>
 

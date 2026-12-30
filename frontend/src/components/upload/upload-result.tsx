@@ -77,7 +77,7 @@ export default function UploadResult({
 
           </h2>
 
-          <p className="mt-2 text-zinc-400">
+          <p className="mt-2 text-[#b5c7e5]">
 
             AI analysis completed successfully.
 
@@ -89,9 +89,9 @@ export default function UploadResult({
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
 
-        <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#101c36]/70 p-5">
 
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-[#b5c7e5]">
             Prediction
           </p>
 
@@ -107,7 +107,7 @@ export default function UploadResult({
 
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#101c36]/70 p-5">
 
           <div className="flex items-center gap-2">
 
@@ -116,7 +116,7 @@ export default function UploadResult({
               className="text-blue-400"
             />
 
-            <span className="text-sm text-zinc-400">
+            <span className="text-sm text-[#b5c7e5]">
 
               Confidence
 
@@ -132,7 +132,7 @@ export default function UploadResult({
 
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#101c36]/70 p-5">
 
           <div className="flex items-center gap-2">
 
@@ -141,7 +141,7 @@ export default function UploadResult({
               className="text-yellow-400"
             />
 
-            <span className="text-sm text-zinc-400">
+            <span className="text-sm text-[#b5c7e5]">
 
               Upload ID
 
@@ -157,7 +157,7 @@ export default function UploadResult({
 
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
+        <div className="rounded-2xl border border-white/10 bg-[#101c36]/70 p-5">
 
           <div className="flex items-center gap-2">
 
@@ -166,7 +166,7 @@ export default function UploadResult({
               className="text-cyan-400"
             />
 
-            <span className="text-sm text-zinc-400">
+            <span className="text-sm text-[#b5c7e5]">
 
               Detection ID
 
@@ -184,9 +184,9 @@ export default function UploadResult({
 
       </div>
 
-      {!result.report && <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5">
+      {!result.report && <div className="rounded-2xl border border-white/10 bg-[#101c36]/70 p-5">
 
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-[#a5b7d6]">
 
           Stored File
 
@@ -200,10 +200,10 @@ export default function UploadResult({
 
       </div>}
 
-      <div className="grid gap-4 text-sm text-zinc-400 [overflow-wrap:anywhere] sm:grid-cols-2">
-        <p><span className="text-zinc-500">File:</span> {filename ?? "Uploaded file"}</p>
-        <p><span className="text-zinc-500">Media:</span> {result.media_type ?? mediaType ?? "Not provided"}</p>
-        <p><span className="text-zinc-500">Model:</span> {result.model_name ?? "Not provided"}</p>
+      <div className="grid gap-4 text-sm text-[#b5c7e5] [overflow-wrap:anywhere] sm:grid-cols-2">
+        <p><span className="text-[#a5b7d6]">File:</span> {filename ?? "Uploaded file"}</p>
+        <p><span className="text-[#a5b7d6]">Media:</span> {result.media_type ?? mediaType ?? "Not provided"}</p>
+        <p><span className="text-[#a5b7d6]">Model:</span> {result.model_name ?? "Not provided"}</p>
       </div>
 
 

@@ -28,16 +28,16 @@ function SavedReport() {
   }, [id]);
   if (error)
     return (
-      <div role="alert" className="p-8 text-center text-slate-300">
+      <div role="alert" className="problem">
         {error}{" "}
-        <Link className="text-violet-300" href="/history">
+        <Link className="text-cyan-300" href="/history">
           Return to history
         </Link>
       </div>
     );
   if (!result?.report || "kind" in result.report)
     return (
-      <p role="status" className="p-10 text-center text-slate-300">
+      <p role="status" className="emptyMessage">
         Opening image report…
       </p>
     );

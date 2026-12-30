@@ -53,7 +53,7 @@ export default function FileInfo({
 
   return (
 
-    <div className="grid gap-4 rounded-2xl border border-white/10 bg-zinc-900/50 p-6 lg:grid-cols-4">
+    <div className="grid gap-4 rounded-2xl border border-white/10 bg-[#101c36]/70 p-6 lg:grid-cols-4">
 
       {/* File Name */}
 
@@ -66,7 +66,7 @@ export default function FileInfo({
 
         <div>
 
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+          <p className="text-xs uppercase tracking-wide text-[#a5b7d6]">
             File Name
           </p>
 
@@ -89,7 +89,7 @@ export default function FileInfo({
 
         <div>
 
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+          <p className="text-xs uppercase tracking-wide text-[#a5b7d6]">
             File Size
           </p>
 
@@ -112,7 +112,7 @@ export default function FileInfo({
 
         <div>
 
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+          <p className="text-xs uppercase tracking-wide text-[#a5b7d6]">
             Media Type
           </p>
 
@@ -135,7 +135,7 @@ export default function FileInfo({
 
         <div>
 
-          <p className="text-xs uppercase tracking-wide text-zinc-500">
+          <p className="text-xs uppercase tracking-wide text-[#a5b7d6]">
             Last Modified
           </p>
 
