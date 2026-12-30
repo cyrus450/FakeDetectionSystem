@@ -1,7 +1,7 @@
 name: Verify installation
 on:
   push:
-    branches: [main, codex/reliable-install]
+    branches: [main, "codex/**"]
   pull_request:
   workflow_dispatch:
 permissions:

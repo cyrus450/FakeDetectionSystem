@@ -1,0 +1,46 @@
+name: Verify public model downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/reliable-install]
+    paths: [.github/workflows/assets.yml]
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install download tools
+        run: |
+          grep -Ei '^(requests|huggingface_hub)==' requirements.txt > "$RUNNER_TEMP/tools.txt"
+          python -m pip install -r "$RUNNER_TEMP/tools.txt"
+      - run: python -m backend.evaluation.vision.install
+      - run: python -m scripts.install_faces
+      - name: Download text assets and verify all managed files
+        run: |
+          python -m backend.evaluation.text.large_candidate
+          python -c 'from backend.evaluation.text.prepare import encoder_jobs, fetch; [fetch(job) for job in encoder_jobs()]'
+          python -m scripts.model_files
+      - name: Verify availability of external framework caches
+        run: |
+          python - <<'PY'
+          import hashlib
+          from urllib.request import urlretrieve
+          from huggingface_hub import hf_hub_download
+          from backend.ai.config import TEXT_MODEL_NAME, AUDIO_MODEL_NAME
+          for filename in ["config.json", "pytorch_model.bin", "tokenizer.json"]:
+              hf_hub_download(TEXT_MODEL_NAME, filename, revision="d2b342c61775d5dd0221808a79983ed3b86ffd86")
+          for filename in ["config.json", "pytorch_model.bin", "preprocessor_config.json"]:
+              hf_hub_download(AUDIO_MODEL_NAME, filename)
+          path, _ = urlretrieve("https://download.pytorch.org/models/resnet18-f37072fd.pth")
+          with open(path, "rb") as checkpoint:
+              if not hashlib.file_digest(checkpoint, "sha256").hexdigest().startswith("f37072fd"):
+                  raise ValueError("Unexpected ResNet18 file")
+          PY

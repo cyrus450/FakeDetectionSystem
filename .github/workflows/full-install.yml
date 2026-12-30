@@ -1,9 +1,6 @@
 name: Full model installation
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/reliable-install]
-    paths: [.github/workflows/full-install.yml]
 permissions:
   contents: read
 jobs:

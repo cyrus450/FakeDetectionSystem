@@ -47,6 +47,9 @@ def models(repair=False):
     os.environ.pop("HF_HUB_OFFLINE", None)
     run("git", "lfs", "pull")
     run("git", "lfs", "fsck")
+    run("git", "diff", "--exit-code", "--quiet", "HEAD", "--",
+        "backend/weights/image/active_model/model.safetensors",
+        "backend/weights/image/deepfake_detector_v1/model.safetensors")
     module("scripts.model_files", "--repair" if repair else "--preflight")
     for installer in ("backend.evaluation.vision.install", "scripts.install_faces",
                       "backend.evaluation.text.install"):
@@ -60,11 +63,16 @@ def models(repair=False):
 
 
 def setup():
+    free = shutil.disk_usage(ROOT).free / 2**30
+    if free < 15:
+        print(f"Only {free:.1f} GiB available. A new install may need 15–20 GiB.", flush=True)
+    run(PY, "-c", "import sys; sys.exit(0 if sys.version_info[:2] == (3, 11) else 'Expected Python 3.11 in .venv')")
     for tool in ("git", "node", "ffmpeg"):
         if not shutil.which(tool):
             raise SystemExit(f"Install {tool} first. See README.md.")
     run("git", "lfs", "version")
     run(npm(), "--version")
+    run("node", "-e", "if (+process.versions.node.split('.')[0] < 22) throw Error('Use Node.js 26')")
     module("pip", "install", "--upgrade", "pip")
     module("pip", "install", "-r", "requirements.txt")
     module("pip", "check")
@@ -90,6 +98,8 @@ def stop(child):
 
 
 def start(api, web, online):
+    if not 1 <= api <= 65535 or not 1 <= web <= 65535:
+        raise SystemExit("Choose ports between 1 and 65535.")
     if api == web:
         raise SystemExit("Choose different API and frontend ports.")
     for port in (api, web):

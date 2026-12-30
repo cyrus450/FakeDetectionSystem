@@ -6,6 +6,52 @@ Analyze a photo or a piece of English writing, inspect the evidence behind the r
 
 [Interface preview](#inside-the-application) · [First installation](#first-installation) · [Restart and recovery](docs/operations.md) · [Swagger walkthrough](#test-an-upload-in-swagger) · [API recipes](docs/api.md) · [Inside the models](#inside-the-models) · [Measured results](#measured-results) · [Repository map](#repository-map)
 
+## Quick start on macOS
+
+Use Python 3.11, Node.js 26, PostgreSQL 17 and Git LFS. Plan for **15–20 GB of free disk space** for a fresh installation, caches and temporary files. **16 GB RAM or more** is a practical recommendation for running the models together. These are planning estimates. The first setup needs internet access and downloads several GB of public model files. Review the [usage terms](#scope-and-data-handling) first.
+
+### Install once
+
+Install the Xcode command line tools and [Homebrew](https://brew.sh/) first. Run in Terminal or VS Code.
+
+```zsh
+brew install git git-lfs python@3.11 node postgresql@17 ffmpeg libsndfile
+git lfs install
+git clone https://github.com/cyrus450/FakeDetectionSystem.git
+cd FakeDetectionSystem
+export PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+brew services start postgresql@17
+pg_isready -h localhost -p 5432
+```
+
+When PostgreSQL reports `accepting connections`, run the following from the repository root. Existing users can run the same setup after pulling changes. Stop local project servers first.
+
+```zsh
+python3.11 manage.py setup
+```
+
+Setup creates or reuses `.venv`, installs Python packages, rebuilds `frontend/node_modules` from the lockfile, creates the default database if missing and initializes missing tables. It fetches LFS files, checks model files, loads the English encoders and prepares the experimental media caches. It never trains models. Existing tables are preserved. For a custom database, [create it and set DATABASE_URL](docs/operations.md#custom-connections) first.
+
+### Start, stop and restart
+
+```zsh
+python3.11 manage.py start
+```
+
+Wait for **Ready**, then open the [app](http://127.0.0.1:3000) or [Swagger UI](http://127.0.0.1:8000/docs). Register a local account. Press **Ctrl+C** once to stop the two servers launched by this command. PostgreSQL stays running. Repeat the start command to restart. Stop the app before running the memory-intensive checks below.
+
+| Task | Command |
+| --- | --- |
+| Check the schema, installed files and English encoders | `python3.11 manage.py check` |
+| Install missing models or retry an interrupted download | `python3.11 manage.py models` |
+| Back up mismatched installer files and reinstall | `python3.11 manage.py repair` |
+| Initialize missing tables | `python3.11 manage.py database` |
+| Allow Hugging Face network access at startup | `python3.11 manage.py start --online` |
+| Use a different backend port | `python3.11 manage.py start --api-port 8001` |
+| Check running services from a second terminal | `.venv/bin/python -m scripts.check_setup --live` |
+
+[Linux and Windows setup](docs/install.md) · [Recovery and verification](docs/install.md#recovery) · [Manual installation](#first-installation) · [Automated checks](https://github.com/cyrus450/FakeDetectionSystem/actions)
+
 ## Start the project
 
 **Already installed?** Open the project folder in VS Code and create two integrated terminals. Start each at the repository root. These commands use the local Homebrew PostgreSQL 17 setup on macOS. For a new checkout, complete [first installation](#first-installation) first.
@@ -131,7 +177,7 @@ The application also starts audio and video loaders. This first run can fetch Wa
 
 ## Inside the application
 
-These screenshots show the [frontend upgrade in PR #1](https://github.com/cyrus450/FakeDetectionSystem/pull/1) with sample account data. Select any image to see it at full size.
+These screenshots show the current frontend with sample account data. Select any image to see it at full size.
 
 | Sign in | Dashboard |
 | --- | --- |
