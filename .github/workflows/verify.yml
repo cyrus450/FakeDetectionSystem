@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -25,13 +25,12 @@ jobs:
       - name: Check login animations and mobile registration
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" playwright@1.58.2
-          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
           npm run start -- --hostname 127.0.0.1 &
           trap 'kill $!' EXIT
           curl --retry 20 --retry-connrefused -fsS http://127.0.0.1:3000/login -o /dev/null
-          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node ../scripts/browser_check.cjs
+          CHROME_CHANNEL=chrome NODE_PATH="$RUNNER_TEMP/browser/node_modules" node ../scripts/browser_check.cjs
   backend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     services:
       postgres:

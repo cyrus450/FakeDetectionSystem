@@ -1,0 +1,47 @@
+name: Full model installation
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/reliable-install]
+    paths: [.github/workflows/full-install.yml]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      PIP_NO_CACHE_DIR: '1'
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HF_HUB_DISABLE_XET: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          lfs: true
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Prepare disposable local services
+        run: |
+          brew install postgresql@17 ffmpeg libsndfile
+          export PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+          echo "$(brew --prefix postgresql@17)/bin" >> "$GITHUB_PATH"
+          initdb -D "$RUNNER_TEMP/db" -A trust
+          pg_ctl -D "$RUNNER_TEMP/db" -l "$RUNNER_TEMP/postgres.log" start
+      - run: python manage.py setup
+      - name: Run API, database, model and export checks
+        run: |
+          python manage.py start > "$RUNNER_TEMP/app.log" 2>&1 &
+          app=$!
+          trap 'kill "$app" || true; wait "$app" || true; tail -80 "$RUNNER_TEMP/app.log"' EXIT
+          for i in {1..180}; do
+            kill -0 "$app"
+            if grep -q '^Ready ' "$RUNNER_TEMP/app.log"; then break; fi
+            sleep 3
+          done
+          .venv/bin/python -m scripts.check_setup --live
+          .venv/bin/python -m scripts.smoke
