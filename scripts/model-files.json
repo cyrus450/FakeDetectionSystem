@@ -1,0 +1,22 @@
+{
+  "image/guard/config.json": "074481614eaa6a87c523aae1b5e80fac9c1968747755724862d008f9b6343309",
+  "image/guard/model.safetensors": "e866d5541996eec223c74305d82cd4d06c9a2f70f92c7ac4c435d566250bab54",
+  "image/guard/preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+  "image/source/config.json": "f9796b90d807fcda878f00988b9626ba0bd1c1dac4fc104498f80d0061dd5014",
+  "image/source/model.safetensors": "27fc71028c1bdf72b5a1fd72f1f8f0599d3e60e458d8a9a93737b2b2f3d5803e",
+  "image/swin/config.json": "83a8a960fb5140e37d0540f5118f3fee3443ad9c06abd196445f669e9cff47ba",
+  "image/swin/model.safetensors": "69e90d17644cfd2599af271900168562cec8f102411b0dfa58e1451694ff7f8a",
+  "image/swin/preprocessor_config.json": "c4d6f9ee09d17b5b2ffa5f98f894ce7a35d6df4d97fd314808d99be33f06b4c2",
+  "text/desklib/config.json": "a9512ad54a256ca2e26bb16336cfcaa7c93d071a8667c659044003ef3973a9e2",
+  "text/desklib/model.safetensors": "c024a1704c65f5a4bffeda58745c58fc0ed67d6ca07b158b068a257238815265",
+  "text/desklib/special_tokens_map.json": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9",
+  "text/desklib/spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+  "text/desklib/tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+  "text/desklib/tokenizer_config.json": "e6c4c771911c211618a2d46488dc7e9e499f051773cd4ff4faeca6fe55fdf569",
+  "text/e5/config.json": "7f3fee0e8d619adab6ce486a014a09d2904e9d3cc3a2080ebbde520df41df4f8",
+  "text/e5/model.safetensors": "3f2f1924eea9860632c021786e2155549ba153b2506e0d4f64c67097467256bd",
+  "text/e5/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+  "text/e5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+  "text/e5/tokenizer_config.json": "e41811b6bcc99974d8c17196c83055ad18be032e005d9ea4dd9079f161dd213e",
+  "text/e5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+}

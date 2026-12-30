@@ -1,0 +1,59 @@
+name: Verify installation
+on:
+  push:
+    branches: [main, codex/reliable-install]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run build
+      - name: Check login animations and mobile registration
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.58.2
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          npm run start -- --hostname 127.0.0.1 &
+          trap 'kill $!' EXIT
+          curl --retry 20 --retry-connrefused -fsS http://127.0.0.1:3000/login -o /dev/null
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node ../scripts/browser_check.cjs
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGUSER: postgres
+      PGPASSWORD: ci
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m venv .venv
+          grep -Ei '^(requests|sqlalchemy|psycopg|psycopg-binary)==' requirements.txt > "$RUNNER_TEMP/db.txt"
+          .venv/bin/python -m pip install -r "$RUNNER_TEMP/db.txt"
+          .venv/bin/python -m unittest scripts.test_install
+          python manage.py database
+          python manage.py database
+          .venv/bin/python -c 'from scripts.check_setup import database; database()'
+          python -m compileall -q scripts backend manage.py
